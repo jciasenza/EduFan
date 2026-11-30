@@ -40,11 +40,6 @@
   font-family: var(--font-heading);
 }
 
-.scrambled-description.MuiTypography-root {
-  margin: 8px auto 24px;
-  color: var(--muted);
-}
-
 .scrambled-status {
   display: flex;
   align-items: center;
@@ -133,8 +128,8 @@
 
 .scrambled-instruction.MuiTypography-root {
   color: #68728f;
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-family: var(--font-heading);
 }
 
 .scrambled-answer-section {
@@ -191,8 +186,9 @@
 .scrambled-clue.MuiTypography-root {
   min-height: 28px;
   margin: 16px 0;
-  color: #68728f;
-  font-weight: 800;
+  color: #6254e8;
+  font-size: 1.25rem;
+  font-family: var(--font-heading);
 }
 
 .scrambled-form {

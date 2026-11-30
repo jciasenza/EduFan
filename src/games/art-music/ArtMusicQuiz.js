@@ -306,7 +306,7 @@ export default function ArtMusicQuiz() {
                 />
                 <div className="art-music-prompt">
                   <span className="art-music-emoji" aria-hidden="true">
-                    {currentQuestion.emoji || "🎨"}
+                    {currentQuestion.emoji || ""}
                   </span>
                   <Typography className="art-music-question" aria-live="polite">
                     {currentQuestion.clue}

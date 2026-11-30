@@ -371,8 +371,6 @@ export default function ScrambledWords() {
         <Typography component="h1" variant="h3" className="scrambled-title">
           {t.title}
         </Typography>
-        <Typography className="scrambled-description">{t.description}</Typography>
-
         {contentLoading ? (
           <div className="scrambled-loading" role="status">
             <Loading aria-label={t.contentLoading} />
@@ -434,7 +432,6 @@ export default function ScrambledWords() {
             </Box>
 
             <div className="scrambled-answer-section">
-              <Typography className="scrambled-answer-label">{t.answerLabel}</Typography>
               <div
                 className="scrambled-answer"
                 aria-label={t.answerArea}

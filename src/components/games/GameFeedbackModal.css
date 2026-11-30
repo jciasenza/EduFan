@@ -1,0 +1,132 @@
+
+.modal-feedback .game-feedback-paper {
+  position: relative;
+  overflow: visible;
+  border-radius: 22px;
+  padding: 12px 14px 8px;
+  background: #414458;
+  color: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+.game-feedback-title {
+  position: relative;
+  padding: 20px 48px 14px !important;
+  text-align: center;
+  font-family: var(--font-heading) !important;
+  font-size: 1.35rem !important;
+  color: #fff;
+}
+
+.game-feedback-close {
+  position: absolute !important;
+  right: 8px;
+  top: 8px;
+  color: #fff !important;
+}
+
+.game-feedback-content {
+  padding: 8px 12px 14px !important;
+}
+
+.game-feedback-content .MuiAlert-root {
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    color: orangered;
+}
+
+.game-feedback-content .MuiAlert-icon {
+    color: orangered;
+}
+
+.game-feedback-actions {
+  justify-content: center !important;
+  padding: 12px 12px 16px !important;
+}
+
+.game-feedback-button {
+  min-width: 150px !important;
+  width: auto;
+  padding: 9px 32px !important;
+  border-radius: 12px !important;
+  background: #ffb547 !important;
+  color: #29243c !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 0 #d88a27 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.game-feedback-button:hover {
+  background: #ffc46b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #d88a27 !important;
+}
+
+/* Confeti */
+
+.game-feedback-confetti {
+  position: absolute;
+  z-index: 5;
+  top: -24px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.game-feedback-confetti span {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  background: hsl(calc(var(--i) * 47), 90%, 65%);
+  opacity: 0;
+  animation: game-confetti-fall 2.2s ease-out 1;
+  animation-delay: calc(var(--i) * 0.075s);
+}
+
+.game-feedback-confetti span:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.game-feedback-confetti span:nth-child(3n + 1) {
+  transform: rotate(35deg);
+}
+
+@keyframes game-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(270px) rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-feedback-confetti span {
+    animation: none;
+    display: none;
+  }
+
+  .game-feedback-button {
+    transition: none !important;
+  }
+}

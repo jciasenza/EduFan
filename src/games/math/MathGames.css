@@ -137,12 +137,16 @@
   color: #fff;
   background: #ff765e;
   box-shadow: 0 5px 0 #db4d54;
+  font-weight: 900;
+  font-family: 'Nunito';
 }
 
 .math-operation-equals {
   color: #fff;
   background: #43b9ae;
   box-shadow: 0 5px 0 #329b93;
+    font-weight: 900;
+  font-family: 'Nunito';
 }
 
 .math-operation-question {

@@ -46,7 +46,7 @@ const localMemoryLevels = {
 function isValidPairSet(items) {
   return Array.isArray(items)
     && items.length >= 2
-    && items.length <= 8
+    && items.length <= 10
     && items.every((item) => (
       item
       && typeof item.key === "string"

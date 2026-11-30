@@ -476,8 +476,8 @@
 .category-scene-title-wrap span {
   display: block;
   margin-top: 8px;
-  font-size: 15px;
-  font-weight: 900;
+  font-size: 1.2rem;
+  font-family: 'AmazingKids';
 }
 
 .category-games-section {

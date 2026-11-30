@@ -57,7 +57,6 @@
   },
   "scrambledWords": {
     "title": "Palabras revueltas",
-    "description": "Ordena las letras para descubrir la palabra escondida.",
     "round": "Palabra",
     "of": "de",
     "score": "Puntos",
@@ -70,7 +69,6 @@
     "removeLetter": "Quitar letra",
     "emptySlot": "Espacio vacío",
     "clueHidden": "¿Necesitas ayuda? ¡Pide una pista!",
-    "answerLabel": "Tu respuesta",
     "check": "Comprobar",
     "hint": "Pista",
     "next": "Siguiente palabra",

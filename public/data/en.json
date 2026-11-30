@@ -57,7 +57,6 @@
   },
   "scrambledWords": {
     "title": "Scrambled words",
-    "description": "Put the letters in order to discover the hidden word.",
     "round": "Word",
     "of": "of",
     "score": "Score",
@@ -70,7 +69,6 @@
     "removeLetter": "Remove letter",
     "emptySlot": "Empty slot",
     "clueHidden": "Need help? Ask for a hint!",
-    "answerLabel": "Your answer",
     "check": "Check",
     "hint": "Hint",
     "next": "Next word",
