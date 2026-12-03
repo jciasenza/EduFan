@@ -1,4 +1,7 @@
 {
+  "gameFeedback": {
+    "close": "Close"
+  },
   "gameToolbar": {
     "level": "Level",
     "points": "Points",
@@ -118,6 +121,10 @@
     "addition": {
       "title": "Add and subtract",
       "description": "Solve easy sums and choose the correct answer."
+    },
+    "multiplicationDivision": {
+      "title": "Multiplication and division",
+      "description": "Practice multiplication and division through play."
     },
     "series": {
       "title": "Number sequences",
@@ -379,6 +386,30 @@
       "playAgain": "Read again"
     }
   },
+  "interactiveStoriesGame": {
+    "title": "Interactive adventures",
+    "description": "Make choices and discover where each adventure takes you.",
+    "level": "Adventure",
+    "score": "Points",
+    "of": "of",
+    "exit": "Back to Stories",
+    "progress": "Adventure progress",
+    "decisionPrompt": "What would you like to do?",
+    "begin": "Start adventure",
+    "ending": "Adventure complete!",
+    "nextAdventure": "Next adventure",
+    "finish": "Finish adventure!",
+    "allLevelsComplete": "You completed all the adventures!",
+    "finalScore": "Adventures completed",
+    "returnToStories": "Back to Stories",
+    "contentLoading": "Preparing the adventures...",
+    "contentLoadError": "The adventures could not be loaded. Check your connection and make sure adventures are published for this language.",
+    "localContentNotice": "You are playing the demo adventures included in the app; the cloud content bank is not configured.",
+    "progressLoadError": "Your saved progress could not be loaded. Check your connection and try again.",
+    "progressSaveError": "Your progress could not be saved. Check your connection and try again.",
+    "savingProgress": "Saving progress...",
+    "retry": "Try again"
+  },
   "languageGames": {
     "shared": {
       "round": "Word",
@@ -476,6 +507,10 @@
         "title": "Magical stories",
         "description": "Read short stories and answer questions about them."
       },
+      "interactiveStories": {
+        "title": "Interactive adventures",
+        "description": "Choose what to do and discover different paths in every story."
+      },
       "riddles": {
         "title": "Riddle me this",
         "description": "Solve the clues and find the answer."
@@ -523,6 +558,10 @@
       "numberSeries": {
         "title": "Number sequences",
         "description": "Find the pattern and discover the missing number."
+      },
+      "multiplicationDivision": {
+        "title": "Multiplication and division",
+        "description": "Practice times tables and exact division with fun challenges."
       },
       "words": {
         "title": "Word and letter counter",

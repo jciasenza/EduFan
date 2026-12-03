@@ -54,6 +54,14 @@ export const fallbackGames = [
     route: "/juegos/cuentos",
   },
   {
+    id: "interactive-stories",
+    category_id: "stories",
+    key: "interactiveStories",
+    icon: "AutoStories",
+    color: "purple",
+    route: "/juegos/aventuras-interactivas",
+  },
+  {
     id: "riddles",
     category_id: "riddles",
     key: "riddles",
@@ -164,6 +172,14 @@ export const fallbackGames = [
     icon: "AutoStories",
     color: "green",
     route: "/juegos/series-numericas",
+  },
+  {
+    id: "math-multiplication-division",
+    category_id: "math",
+    key: "multiplicationDivision",
+    icon: "Calculate",
+    color: "coral",
+    route: "/juegos/multiplicacion-division",
   },
   {
     id: "word-counter",

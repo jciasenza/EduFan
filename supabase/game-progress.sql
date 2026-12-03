@@ -87,7 +87,7 @@ begin
     'songs', 'stories', 'riddles', 'tongue-twisters', 'memory',
     'shapes-colors', 'math-addition', 'number-series',
     'scrambled-words', 'science', 'world-history', 'english', 'spanish', 'puzzles',
-    'art-music-quiz'
+    'art-music-quiz', 'interactive-stories', 'math-multiplication-division'
   ) then
     raise exception 'Unknown game';
   end if;

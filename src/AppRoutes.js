@@ -7,28 +7,52 @@ import Header from "./components/Header";
 import Home from "./pages/Home/Home";
 import Loading from "./components/ui/Loading";
 
-const WordCounter = lazy(() => import("./games/word-counter/WordCounter"));
+const WordCounter = lazy(
+  () => import("./games/words/word-counter/WordCounter"),
+);
 const ScrambledWords = lazy(
-  () => import("./games/scrambled-words/ScrambledWords"),
+  () => import("./games/words/scrambled-words/ScrambledWords"),
 );
-const StoriesGame = lazy(() => import("./games/stories/StoriesGame"));
-const RiddlesGame = lazy(() => import("./games/riddles/RiddlesGame"));
+const StoriesGame = lazy(() => import("./games/stories/stories/StoriesGame"));
+const InteractiveStoriesGame = lazy(
+  () => import("./games/stories/interactive-stories/InteractiveStoriesGame"),
+);
+const RiddlesGame = lazy(
+  () => import("./games/riddles/riddles/RiddlesGame"),
+);
 const TongueTwisters = lazy(
-  () => import("./games/tongue-twisters/TongueTwisters"),
+  () => import("./games/tongue-twisters/tongue-twisters/TongueTwisters"),
 );
-const MathGame = lazy(() => import("./games/math/MathGame"));
-const NumberSeriesGame = lazy(() => import("./games/math/NumberSeriesGame"));
-const PuzzleGame = lazy(() => import("./games/puzzles/PuzzleGame"));
-const DrawingGame = lazy(() => import("./games/drawings/DrawingGame"));
-const SongsGame = lazy(() => import("./games/songs/SongsGame"));
-const ArtMusicQuiz = lazy(() => import("./games/art-music/ArtMusicQuiz"));
-const ScienceGame = lazy(() => import("./games/science/ScienceGame"));
+const MathGame = lazy(
+  () => import("./games/math/addition-subtraction/MathGame"),
+);
+const NumberSeriesGame = lazy(
+  () => import("./games/math/number-series/NumberSeriesGame"),
+);
+const MultiplicationDivisionGame = lazy(
+  () => import("./games/math/multiplication-division/MultiplicationDivisionGame"),
+);
+const PuzzleGame = lazy(() => import("./games/puzzles/puzzles/PuzzleGame"));
+const DrawingGame = lazy(
+  () => import("./games/shapes-colors/shapes-colors/DrawingGame"),
+);
+const SongsGame = lazy(() => import("./games/art-music/songs/SongsGame"));
+const ArtMusicQuiz = lazy(
+  () => import("./games/art-music/art-music/ArtMusicQuiz"),
+);
+const ScienceGame = lazy(
+  () => import("./games/science/science/ScienceGame"),
+);
 const WorldHistoryGame = lazy(
-  () => import("./games/world-history/WorldHistoryGame"),
+  () => import("./games/world-history/world-history/WorldHistoryGame"),
 );
-const EnglishGame = lazy(() => import("./games/english/EnglishGame"));
-const SpanishGame = lazy(() => import("./games/english/SpanishGame"));
-const PlayGame = lazy(() => import("./games/play/PlayGame"));
+const EnglishGame = lazy(
+  () => import("./games/languages/english/EnglishGame"),
+);
+const SpanishGame = lazy(
+  () => import("./games/languages/spanish/SpanishGame"),
+);
+const PlayGame = lazy(() => import("./games/memory/memory/PlayGame"));
 const PlusPage = lazy(() => import("./pages/Plus/PlusPage"));
 const LoginPage = lazy(() => import("./pages/Login/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/Register/RegisterPage"));
@@ -67,6 +91,10 @@ export default function AppRoutes() {
             element={lazyPage(ScrambledWords)}
           />
           <Route path="/juegos/cuentos" element={lazyPage(StoriesGame)} />
+          <Route
+            path="/juegos/aventuras-interactivas"
+            element={lazyPage(InteractiveStoriesGame)}
+          />
           <Route path="/juegos/adivinanzas" element={lazyPage(RiddlesGame)} />
           <Route
             path="/juegos/trabalenguas"
@@ -76,6 +104,10 @@ export default function AppRoutes() {
           <Route
             path="/juegos/series-numericas"
             element={lazyPage(NumberSeriesGame)}
+          />
+          <Route
+            path="/juegos/multiplicacion-division"
+            element={lazyPage(MultiplicationDivisionGame)}
           />
           <Route path="/juegos/rompecabezas" element={lazyPage(PuzzleGame)} />
           <Route

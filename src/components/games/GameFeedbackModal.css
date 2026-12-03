@@ -60,6 +60,7 @@
   text-transform: none !important;
   box-shadow: 0 4px 0 #d88a27 !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  font-family: var(--font-heading) !important;
 }
 
 .game-feedback-button:hover {

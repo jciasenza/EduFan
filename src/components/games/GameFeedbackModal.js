@@ -9,6 +9,7 @@ import {
   IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { useLanguage } from "../../context/LanguageContext";
 import "./GameFeedbackModal.css";
 
 export default function GameFeedbackModal({
@@ -17,16 +18,22 @@ export default function GameFeedbackModal({
   title,
   message,
   actionLabel,
+  actionDisabled = false,
   onClose,
   onAction,
 }) {
+  const { translations } = useLanguage();
   const isCelebration = severity === "success";
   const showMessage = message && message !== title;
+  const handleClose = () => {
+    if (!actionDisabled && onClose) onClose();
+  };
 
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={handleClose}
+      disableEscapeKeyDown={actionDisabled}
       fullWidth
       maxWidth="sm"
       aria-labelledby="game-feedback-title"
@@ -53,8 +60,9 @@ export default function GameFeedbackModal({
         {title}
 
         <IconButton
-          onClick={onClose}
-          aria-label="Cerrar"
+          onClick={handleClose}
+          disabled={actionDisabled}
+          aria-label={translations.gameFeedback?.close || "Close"}
           className="game-feedback-close"
         >
           <CloseIcon />
@@ -70,7 +78,8 @@ export default function GameFeedbackModal({
       <DialogActions className="game-feedback-actions">
         <Button
           variant="contained"
-          onClick={onAction || onClose}
+          onClick={onAction || handleClose}
+          disabled={actionDisabled}
           className="game-feedback-button"
         >
           {actionLabel}

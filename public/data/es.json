@@ -1,4 +1,7 @@
 {
+  "gameFeedback": {
+    "close": "Cerrar"
+  },
   "gameToolbar": {
     "level": "Nivel",
     "points": "Puntos",
@@ -118,6 +121,10 @@
     "addition": {
       "title": "Sumas y restas",
       "description": "Resuelve cuentas fáciles y elige el resultado correcto."
+    },
+    "multiplicationDivision": {
+      "title": "Multiplicaciones y divisiones",
+      "description": "Resuelve multiplicaciones y divisiones jugando."
     },
     "series": {
       "title": "Series numéricas",
@@ -379,6 +386,30 @@
       "playAgain": "Leer otra vez"
     }
   },
+  "interactiveStoriesGame": {
+    "title": "Aventuras interactivas",
+    "description": "Toma decisiones y descubre a dónde te lleva cada aventura.",
+    "level": "Aventura",
+    "score": "Puntos",
+    "of": "de",
+    "exit": "Volver a Cuentos",
+    "progress": "Progreso de la aventura",
+    "decisionPrompt": "¿Qué quieres hacer?",
+    "begin": "Comenzar aventura",
+    "ending": "¡Aventura completada!",
+    "nextAdventure": "Siguiente aventura",
+    "finish": "¡Terminar aventura!",
+    "allLevelsComplete": "¡Completaste todas las aventuras!",
+    "finalScore": "Aventuras completadas",
+    "returnToStories": "Volver a Cuentos",
+    "contentLoading": "Preparando las aventuras...",
+    "contentLoadError": "No se pudieron cargar las aventuras. Revisa la conexión y que haya aventuras publicadas para este idioma.",
+    "localContentNotice": "Estás jugando con las aventuras de demostración incluidas en la app; el banco en la nube no está configurado.",
+    "progressLoadError": "No se pudo cargar tu progreso guardado. Revisa la conexión e inténtalo otra vez.",
+    "progressSaveError": "No se pudo guardar tu progreso. Revisa la conexión e inténtalo otra vez.",
+    "savingProgress": "Guardando progreso...",
+    "retry": "Reintentar"
+  },
   "languageGames": {
     "shared": {
       "round": "Palabra",
@@ -476,6 +507,10 @@
         "title": "Cuentos mágicos",
         "description": "Lee cuentos cortitos y responde preguntas sobre ellos."
       },
+      "interactiveStories": {
+        "title": "Aventuras interactivas",
+        "description": "Elige qué hacer y descubre distintos caminos en cada cuento."
+      },
       "riddles": {
         "title": "Adivina, adivinador",
         "description": "Resuelve pistas y encuentra la respuesta."
@@ -523,6 +558,10 @@
       "numberSeries": {
         "title": "Series numéricas",
         "description": "Descubre el patrón y encuentra el número que falta."
+      },
+      "multiplicationDivision": {
+        "title": "Multiplicaciones y divisiones",
+        "description": "Practica las tablas y divisiones exactas con desafíos divertidos."
       },
       "words": {
         "title": "Contador de palabras y letras",
