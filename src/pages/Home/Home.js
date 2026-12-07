@@ -86,10 +86,12 @@ export default function Home() {
             <div className="available-games-grid">
               {selectedGames.map((game) => {
                 const GameIcon = getCatalogIcon(game.icon);
+                const coverImageUrl = getGameCoverUrl(game.id);
                 const cardContent = (
                   <GameCardContent
                     Icon={GameIcon}
                     game={game}
+                    coverImageUrl={coverImageUrl}
                     comingSoonLabel={!game.route && t.gameComingSoon}
                   />
                 );
@@ -248,7 +250,41 @@ const categoryImageFiles = {
   words: "palabras.svg",
 };
 
-function GameCardContent({ Icon, game, comingSoonLabel }) {
+const gameCoverFiles = {
+  "art-music-quiz": "art-music-quiz.png",
+  english: "english.png",
+  "interactive-stories": "interactive-stories.png",
+  "math-addition": "math-addition.png",
+  "math-multiplication-division": "math-multiplication-division.png",
+  memory: "memory.png",
+  "number-series": "number-series.png",
+  "picture-puzzles": "picture-puzzles.png",
+  puzzles: "puzzles.png",
+  "jigsaw-puzzles": "puzzles-dinosaurs.png",
+  riddles: "riddles.png",
+  science: "science.png",
+  "scrambled-words": "scrambled-words.png",
+  "shadow-puzzles": "shadow-puzzles.png",
+  "shapes-colors": "shapes-colors.png",
+  songs: "songs.png",
+  spanish: "spanish.png",
+  stories: "stories.png",
+  "tongue-twisters": "tongue-twisters.png",
+  "word-counter": "word-counter.png",
+  "world-history": "world-history.png",
+};
+
+function getGameCoverUrl(gameId) {
+  const imageFile = gameCoverFiles[gameId];
+  const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+  if (!imageFile || !supabaseUrl) return "";
+
+  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/edufan-game-assets/games/covers/${imageFile}`;
+}
+
+function GameCardContent({ Icon, game, coverImageUrl, comingSoonLabel }) {
+  const [coverImageFailed, setCoverImageFailed] = React.useState(false);
+
   return (
     <>
       <Box className="game-card-art" aria-hidden="true">
@@ -257,6 +293,18 @@ function GameCardContent({ Icon, game, comingSoonLabel }) {
         <span className="game-card-icon">
           <Icon />
         </span>
+        {coverImageUrl && !coverImageFailed && (
+          <img
+            className="game-card-cover"
+            src={coverImageUrl}
+            alt=""
+            loading="lazy"
+            onError={() => {
+              console.error(`Could not load game cover for ${game.id}:`, coverImageUrl);
+              setCoverImageFailed(true);
+            }}
+          />
+        )}
       </Box>
       <Box className="game-card-caption">
         <Typography component="h3">{game.title}</Typography>

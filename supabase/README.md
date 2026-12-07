@@ -4,7 +4,7 @@
 2. En **SQL Editor**, ejecuta el contenido de [`schema.sql`](./schema.sql).
 3. En **SQL Editor**, ejecuta [`game-catalog.sql`](./game-catalog.sql) para crear el catálogo bilingüe de categorías y juegos.
 4. En **SQL Editor**, ejecuta [`game-storage.sql`](./game-storage.sql) para crear el bucket público de lectura `edufan-game-assets`.
-5. En **Storage → edufan-game-assets**, crea una carpeta `puzzles` y sube los tres archivos SVG de [`public/images/puzzles`](../public/images/puzzles): `meadow.svg`, `ocean.svg` y `space.svg`. Las rutas resultantes deben ser `puzzles/meadow.svg`, `puzzles/ocean.svg` y `puzzles/space.svg`.
+5. En **Storage → edufan-game-assets**, crea una carpeta `puzzles` y sube los tres archivos SVG de [`public/images/puzzles`](../public/images/puzzles): `meadow.svg`, `ocean.svg` y `space.svg`. Las rutas resultantes deben ser `puzzles/meadow.svg`, `puzzles/ocean.svg` y `puzzles/space.svg`. Para Aventuras interactivas, sube las portadas `01-misterio-castillo.png`, `02-bosque-encantado.png`, `03-tesoro-piratas.png`, `04-dragon-perdido.png` y `05-isla-dinosaurios.png` a `stories/adventures/covers/`. Las escenas van en `stories/adventures/scenes/<cuento>/`, con archivos `01_llegada.png`, `02_descubrimiento.png`, `03_encuentro.png`, `04_desafio.png` y `05_final.png`; los nombres de carpeta son `misterio-castillo`, `bosque-encantado`, `tesoro-piratas`, `dragon-perdido` e `isla-dinosaurios`.
 6. En **SQL Editor**, ejecuta [`game-content/schema.sql`](./game-content/schema.sql) para crear el banco de contenido.
 7. En **SQL Editor**, ejecuta [`game-progress.sql`](./game-progress.sql) para crear el guardado de progreso por cuenta.
 8. En **SQL Editor**, ejecuta los archivos de niveles que quieras publicar. Para cargar las cinco Aventuras interactivas bilingües, ejecuta [`interactive-stories-levels-01-to-05.sql`](./game-content/games/stories/volume-01/interactive-stories-levels-01-to-05.sql). Para Multiplicaciones y divisiones, ejecuta [`levels-01-to-03.sql`](./game-content/games/math-multiplication-division/volume-01/levels-01-to-03.sql) y después [`levels-04-to-05.sql`](./game-content/games/math-multiplication-division/volume-01/levels-04-to-05.sql).
@@ -19,6 +19,8 @@ Los puntos se guardan en el perfil autenticado: cada respuesta correcta, pareja 
 ## Catálogo de categorías y juegos
 
 El encabezado y la pantalla de inicio consultan `game_categories` y `games` para mostrar el catálogo bilingüe y agrupar juegos por categoría. El script carga las categorías y juegos actuales. Para añadir una categoría o un juego próximo, agrega una fila y publícala en estas tablas. Los iconos disponibles se eligen de los nombres ya registrados en el frontend. Para que un juego nuevo se pueda ejecutar, además del catálogo hay que implementar su componente y ruta en la aplicación.
+
+Las tarjetas individuales de juegos cargan sus portadas desde `games/covers/<nombre>.png` en el bucket `edufan-game-assets`. Los nombres corresponden a los IDs del juego (por ejemplo, `stories.png`, `interactive-stories.png`, `math-multiplication-division.png` y `puzzles-dinosaurs.png`). Rompecabezas de encastre usa `puzzles-dinosaurs.png`.
 
 ## Contenido y progreso de juegos
 

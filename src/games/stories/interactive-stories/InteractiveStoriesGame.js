@@ -18,6 +18,28 @@ import "./InteractiveStoriesGame.css";
 
 const GAME_ID = "interactive-stories";
 const VOLUME = 1;
+const STORY_ASSETS_BY_LEVEL = {
+  1: { slug: "bosque-encantado", cover: "02_bosque_encantado.png" },
+  2: { slug: "misterio-castillo", cover: "01_misterio_del_castillo.png" },
+  3: { slug: "tesoro-piratas", cover: "03_tesoro_de_los_piratas.png" },
+  4: { slug: "dragon-perdido", cover: "04_el_dragon_perdido.png" },
+  5: { slug: "isla-dinosaurios", cover: "05_isla_de_los_dinosaurios.png" },
+};
+const STORY_SCENE_FILES = [
+  "01_llegada.png",
+  "02_descubrimiento.png",
+  "03_encuentro.png",
+  "04_desafio.png",
+  "05_final.png",
+];
+
+function getPublicStoryImageUrl(path) {
+  if (!supabase) return "";
+  return supabase.storage
+    .from("edufan-game-assets")
+    .getPublicUrl(path)
+    .data.publicUrl;
+}
 
 function isValidAdventure(adventure) {
   if (
@@ -90,9 +112,12 @@ export default function InteractiveStoriesGame() {
   const [level, setLevel] = useState(1);
   const [score, setScore] = useState(0);
   const [started, setStarted] = useState(false);
+  const [showingIntroScene, setShowingIntroScene] = useState(false);
   const [currentNodeId, setCurrentNodeId] = useState("");
   const [decisionCount, setDecisionCount] = useState(0);
   const [adventureComplete, setAdventureComplete] = useState(false);
+  const [completionModalOpen, setCompletionModalOpen] = useState(false);
+  const [levelProgressSaved, setLevelProgressSaved] = useState(false);
   const [allLevelsComplete, setAllLevelsComplete] = useState(false);
   const [contentLoading, setContentLoading] = useState(true);
   const [contentError, setContentError] = useState("");
@@ -100,6 +125,7 @@ export default function InteractiveStoriesGame() {
   const [usingLocalContent, setUsingLocalContent] = useState(false);
   const [savingProgress, setSavingProgress] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const [failedStoryImages, setFailedStoryImages] = useState({});
 
   useEffect(() => {
     let active = true;
@@ -199,9 +225,12 @@ export default function InteractiveStoriesGame() {
         setLevel(levelToLoad);
         setScore(completed);
         setStarted(false);
+        setShowingIntroScene(false);
         setCurrentNodeId(adventure.startNode);
         setDecisionCount(0);
         setAdventureComplete(false);
+        setCompletionModalOpen(false);
+        setLevelProgressSaved(false);
         setAllLevelsComplete(completed >= levelNumbers.length);
         setUsingLocalContent(localContent);
       } catch (error) {
@@ -231,13 +260,36 @@ export default function InteractiveStoriesGame() {
   const currentNode = adventure?.nodes.find((node) => node.id === currentNodeId);
   const totalLevels = Object.keys(levels).length;
   const progress = adventureComplete ? 100 : Math.min(90, decisionCount * 45);
+  const storyAssets = STORY_ASSETS_BY_LEVEL[level];
+  const sceneFileIndex = !started
+    ? -1
+    : showingIntroScene
+      ? 0
+      : currentNode?.ending
+        ? STORY_SCENE_FILES.length - 1
+        : Math.min(decisionCount + 1, STORY_SCENE_FILES.length - 2);
+  const sceneImageUrl = storyAssets && sceneFileIndex >= 0
+    ? getPublicStoryImageUrl(
+      `stories/adventures/scenes/${storyAssets.slug}/${STORY_SCENE_FILES[sceneFileIndex]}`,
+    )
+    : "";
+  const coverImageUrl = !started && storyAssets
+    ? getPublicStoryImageUrl(`stories/adventures/covers/${storyAssets.cover}`)
+    : "";
+  const markStoryImageFailed = (url) => {
+    console.error("Could not load interactive story image:", url);
+    setFailedStoryImages((images) => ({ ...images, [url]: true }));
+  };
 
   const beginAdventure = () => {
     if (!adventure) return;
     setStarted(true);
+    setShowingIntroScene(true);
     setCurrentNodeId(adventure.startNode);
     setDecisionCount(0);
   };
+
+  const continueAdventure = () => setShowingIntroScene(false);
 
   const choosePath = (choice) => {
     if (adventureComplete || savingProgress) return;
@@ -251,13 +303,20 @@ export default function InteractiveStoriesGame() {
     setDecisionCount((count) => count + 1);
     if (nextNode.ending) {
       setAdventureComplete(true);
+      setCompletionModalOpen(false);
+      setLevelProgressSaved(false);
       setScore((currentScore) => currentScore + 1);
       awardPoint(GAME_ID);
     }
   };
 
-  const completeLevel = async () => {
+  const finishAdventure = async () => {
     if (savingProgress || !adventureComplete) return;
+    if (levelProgressSaved) {
+      setCompletionModalOpen(true);
+      return;
+    }
+
     setSavingProgress(true);
     setProgressError("");
 
@@ -278,23 +337,35 @@ export default function InteractiveStoriesGame() {
         localStorage.setItem(`game-progress:${GAME_ID}:${VOLUME}`, String(level));
       }
 
-      const nextLevel = level + 1;
-      if (levels[nextLevel]) {
-        setLevel(nextLevel);
-        setStarted(false);
-        setCurrentNodeId(levels[nextLevel].startNode);
-        setDecisionCount(0);
-        setAdventureComplete(false);
-      } else {
-        setAdventureComplete(false);
-        setAllLevelsComplete(true);
-      }
+      setLevelProgressSaved(true);
+      setCompletionModalOpen(true);
     } catch (error) {
       console.error("Could not save completed interactive story level:", error);
       setProgressError(text.progressSaveError);
     } finally {
       setSavingProgress(false);
     }
+  };
+
+  const continueAfterCompletion = () => {
+    setCompletionModalOpen(false);
+    setProgressError("");
+
+    const nextLevel = level + 1;
+    if (levels[nextLevel]) {
+      setLevel(nextLevel);
+      setStarted(false);
+      setShowingIntroScene(false);
+      setCurrentNodeId(levels[nextLevel].startNode);
+      setDecisionCount(0);
+      setAdventureComplete(false);
+      setLevelProgressSaved(false);
+      setAllLevelsComplete(false);
+      return;
+    }
+
+    setAdventureComplete(false);
+    setAllLevelsComplete(true);
   };
 
   return (
@@ -356,6 +427,19 @@ export default function InteractiveStoriesGame() {
                 {progressError}
               </Alert>
             )}
+            {(failedStoryImages[coverImageUrl] || failedStoryImages[sceneImageUrl]) && (
+              <Alert className="interactive-stories-notice" severity="warning" role="alert">
+                {text.storyImageLoadError}
+              </Alert>
+            )}
+            {coverImageUrl && !failedStoryImages[coverImageUrl] && (
+              <img
+                className="interactive-story-cover"
+                src={coverImageUrl}
+                alt={adventure.title}
+                onError={() => markStoryImageFailed(coverImageUrl)}
+              />
+            )}
             <div className="interactive-stories-status">
               <Typography>{text.level} {level} {text.of} {totalLevels}</Typography>
               <Typography>{text.score}: {score}</Typography>
@@ -367,21 +451,54 @@ export default function InteractiveStoriesGame() {
               aria-label={text.progress}
             />
             <article className="interactive-story-scene" aria-live="polite">
-              <span className="interactive-story-emoji" aria-hidden="true">
-                {currentNode?.emoji || adventure.emoji || "📖"}
-              </span>
+              {sceneImageUrl && !failedStoryImages[sceneImageUrl] ? (
+                <img
+                  className="interactive-story-scene-image"
+                  src={sceneImageUrl}
+                  alt={currentNode?.text || adventure.intro}
+                  onError={() => markStoryImageFailed(sceneImageUrl)}
+                />
+              ) : started ? (
+                <span className="interactive-story-emoji" aria-hidden="true">
+                  {currentNode?.emoji || adventure.emoji || "📖"}
+                </span>
+              ) : null}
               <Typography component="h2" className="interactive-story-heading">
                 {adventure.title}
               </Typography>
+              {currentNode?.ending && (
+                <Typography
+                  component="h3"
+                  className="interactive-story-ending-title"
+                >
+                  {currentNode.endingTitle}
+                </Typography>
+              )}
               <Typography className="interactive-story-text">
-                {!started ? adventure.intro : currentNode?.text}
+                {!started
+                  ? text.coverPrompt
+                  : (showingIntroScene ? adventure.intro : currentNode?.text)}
               </Typography>
             </article>
             {!started ? (
               <AppButton onClick={beginAdventure} endIcon={<AutoAwesome />}>
                 {text.begin}
               </AppButton>
-            ) : !adventureComplete && currentNode?.choices?.length > 0 ? (
+            ) : showingIntroScene ? (
+              <AppButton onClick={continueAdventure} endIcon={<AutoAwesome />}>
+                {text.continueStory}
+              </AppButton>
+            ) : adventureComplete ? (
+              <AppButton
+                onClick={finishAdventure}
+                disabled={savingProgress}
+                endIcon={!savingProgress && <AutoAwesome />}
+              >
+                {savingProgress
+                  ? text.savingProgress
+                  : (progressError ? text.retry : text.finishStory)}
+              </AppButton>
+            ) : currentNode?.choices?.length > 0 ? (
               <>
                 <Typography className="interactive-stories-prompt">
                   {text.decisionPrompt}
@@ -405,18 +522,16 @@ export default function InteractiveStoriesGame() {
         ) : null}
       </Card>
       <GameFeedbackModal
-        open={adventureComplete}
+        open={completionModalOpen}
         severity="success"
         title={text.ending}
-        message={progressError
-          ? `${currentNode?.endingTitle || ""} ${progressError}`.trim()
-          : `${currentNode?.endingTitle || ""} ${currentNode?.text || ""}`.trim()}
-        actionLabel={progressError
-          ? text.retry
-          : (levels[level + 1] ? text.nextAdventure : text.finish)}
+        message={levels[level + 1]
+          ? text.nextAdventurePrompt
+          : text.allAdventuresCompleteMessage}
+        actionLabel={levels[level + 1] ? text.nextAdventure : text.finish}
         actionDisabled={savingProgress}
-        onClose={completeLevel}
-        onAction={completeLevel}
+        onClose={() => setCompletionModalOpen(false)}
+        onAction={continueAfterCompletion}
       />
     </main>
   );
