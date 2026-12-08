@@ -38,7 +38,7 @@ export function GameCatalogProvider({ children }) {
             .order("sort_order"),
           supabase
             .from("games")
-            .select("id, category_id, title_es, title_en, description_es, description_en, icon, color, route, sort_order")
+            .select("id, category_id, title_es, title_en, description_es, description_en, icon, color, route, sort_order, free_demo_max_level")
             .eq("is_published", true)
             .order("sort_order"),
         ]);
@@ -53,6 +53,7 @@ export function GameCatalogProvider({ children }) {
         }));
         const localizedGames = (gameResult.data || []).map((game) => ({
           ...game,
+          freeDemoMaxLevel: Number(game.free_demo_max_level) || 0,
           title: game[`title_${languageSuffix}`],
           description: game[`description_${languageSuffix}`],
         }));

@@ -107,6 +107,10 @@
   background: var(--card-caption);
 }
 
+.game-category-card.is-locked .MuiCardActionArea-root {
+  background: #737b87;
+}
+
 .game-card-art {
   position: relative;
   min-height: 140px;
@@ -149,6 +153,37 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.game-access-lock {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #707985;
+  box-shadow: 0 3px 8px rgba(30, 32, 63, 0.28);
+}
+
+.game-access-lock svg {
+  font-size: 21px;
+}
+
+.game-locked-label.MuiTypography-root {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  color: #fff;
+  background: #66717e;
+  font-size: 12px;
+  font-weight: 900;
 }
 
 .game-card-icon {
@@ -214,6 +249,38 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
+}
+
+.game-category-card.is-locked .game-card-caption,
+.available-game-card.is-locked .game-card-caption {
+  color: #fff;
+  background: #737b87;
+}
+
+.game-category-card.is-locked .game-card-caption h3.MuiTypography-root,
+.game-category-card.is-locked .game-card-caption p.MuiTypography-root,
+.available-game-card.is-locked .game-card-caption h3.MuiTypography-root,
+.available-game-card.is-locked .game-card-caption p.MuiTypography-root {
+  color: #f3f4f6;
+}
+
+.game-category-card.is-locked .game-card-art::after,
+.available-game-card.is-locked .game-card-art::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: rgba(77, 84, 94, 0.38);
+  content: "";
+  pointer-events: none;
+}
+
+.game-category-card.is-locked .game-card-art img,
+.available-game-card.is-locked .game-card-art img {
+  filter: grayscale(1) brightness(0.82);
+}
+
+.game-category-card.is-locked .game-card-icon {
+  filter: grayscale(1);
 }
 
 .game-card-blue {
@@ -523,6 +590,14 @@
     transform 160ms ease;
 }
 
+.available-game-card .MuiCardActionArea-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--card-caption);
+}
+
 .available-game-card.MuiCard-root:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 22px rgba(49, 74, 113, 0.22);
@@ -533,6 +608,7 @@
 }
 
 .available-game-card .game-card-caption {
+  flex: 1;
   min-height: 110px;
 }
 

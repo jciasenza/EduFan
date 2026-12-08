@@ -125,6 +125,27 @@
   background: #fff;
 }
 
+.category-link.is-locked {
+  color: #8d8d8d;
+  background: rgba(116, 124, 137, 0.2);
+}
+
+.category-link.is-locked .category-link-lock {
+  color: #b0b7c1;
+  font-size: 15px;
+}
+
+.category-link.is-locked:hover,
+.category-link.is-locked:focus-visible {
+  background: rgba(116, 124, 137, 0.34);
+  transform: none;
+}
+
+.category-link:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 :root[data-theme="dark"] .category-link.active {
   color: #20243a;
   background: #d7f8f2;
@@ -201,8 +222,11 @@
 }
 
 .header-account-menu .MuiMenu-list {
-  min-width: 0;
-  padding: 0px;
+    min-width: 0;
+    padding: .5rem 0.25rem;
+    gap: .5rem;
+    display: flex;
+    flex-direction: column;
 }
 
 .header-account-menu .MuiMenuItem-root {
@@ -436,6 +460,34 @@
 :root[data-theme="dark"] .mobile-category-navigation .category-link:hover {
   color: #fff;
   background: #6254e8;
+}
+
+.mobile-category-navigation .category-link.is-locked {
+  color: #777f8b;
+  background: #e8eaee;
+}
+
+.mobile-category-navigation .category-link.is-locked .category-link-lock {
+  color: #777f8b;
+}
+
+.mobile-category-navigation .category-link.is-locked:hover {
+  color: #777f8b;
+  background: #e8eaee;
+}
+
+:root[data-theme="dark"] .mobile-category-navigation .category-link.is-locked {
+  color: #b6bdc9;
+  background: #3a4051;
+}
+
+:root[data-theme="dark"] .mobile-category-navigation .category-link.is-locked .category-link-lock {
+  color: #b6bdc9;
+}
+
+:root[data-theme="dark"] .mobile-category-navigation .category-link.is-locked:hover {
+  color: #b6bdc9;
+  background: #3a4051;
 }
 
 .mobile-drawer-tools {

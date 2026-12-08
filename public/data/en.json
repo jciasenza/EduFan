@@ -17,6 +17,9 @@
     "points": "points",
     "logout": "Sign out",
     "pointsSyncError": "Points could not be saved. Check your connection and try again.",
+    "subscriptionError": "The subscription could not be checked. Check your connection and try again.",
+    "myProgress": "My achievements and progress",
+    "lockedCategory": "locked; requires EduFan Plus",
     "openMenu": "Open category menu",
     "closeMenu": "Close menu",
     "subscribe": "Subscribe!",
@@ -497,6 +500,7 @@
     },
     "categoryGamesTitle": "Games in this category",
     "gameComingSoon": "Coming soon!",
+    "plusOnly": "EduFan Plus only",
     "catalogLoading": "Loading categories and games...",
     "catalogError": "The catalog could not be loaded. Check your connection and try again.",
     "catalogRetry": "Try again",
@@ -576,10 +580,60 @@
       "scrambledWords": {
         "title": "Scrambled words",
         "description": "Put the letters in order and reveal the hidden word."
+      },
+      "firstWords": {
+        "title": "First words mission",
+        "description": "Learn vowels and consonants and build your first words."
       }
     },
     "categoryTitle": "Let's play!",
     "categoryComingSoon": "We are preparing super fun activities for this category."
+  },
+  "firstWordsGame": {
+    "title": "First Words Mission",
+    "description": "Discover letters, play with their sounds, and build words.",
+    "shared": {
+      "level": "Level",
+      "points": "Points",
+      "exit": "Exit game",
+      "round": "Challenge",
+      "of": "of",
+      "progress": "Game progress",
+      "contentLoading": "Getting the letters ready...",
+      "contentLoadError": "The levels could not be loaded. Check your connection and make sure all five levels are published.",
+      "progressLoadError": "Your saved progress could not be loaded. Check your connection and try again.",
+      "progressSaveError": "Your progress could not be saved. Check your connection and try again.",
+      "localContentNotice": "You are playing the demo content included in the app; the cloud content bank is not configured.",
+      "retry": "Try again",
+      "correct": "Great job!",
+      "tryAgain": "Try again!",
+      "next": "Next",
+      "finishLevel": "Complete level",
+      "savingProgress": "Saving progress...",
+      "levelComplete": "Level complete! Now try",
+      "allLevelsComplete": "You completed all five levels!",
+      "finished": "You finished the level!",
+      "finalScore": "Your score",
+      "playAgain": "Practice this level",
+      "check": "Check",
+      "buildInstruction": "Tap the tiles in the right order. Tap a placed tile to remove it.",
+      "answerArea": "Your word",
+      "removeTile": "Remove tile",
+      "levelNames": {
+        "vowels": "Vowels",
+        "consonants": "Consonants",
+        "first-letter": "First letter",
+        "syllables": "Build with syllables",
+        "letters": "Build words"
+      },
+      "prompts": {
+        "vowels": "Complete the word with the missing vowel.",
+        "consonants": "Complete the word with the missing consonant.",
+        "first-letter": "Which letter does this word start with?",
+        "syllables": "Put the syllables in order to make the word.",
+        "letters": "Put the letters in order to discover the word."
+      }
+    }
   },
   "worldHistoryGame": {
     "title": "Time travelers",
@@ -686,9 +740,58 @@
     "choosePlan": "Choose this plan",
     "selected": "Plan selected",
     "checkoutUnavailable": "Online subscription payments are not enabled yet. For now, you can create a free account.",
+    "freeAccountStatus": "You are using a free account. You can try the available demos.",
+    "subscriberStatus": "EduFan Plus is active on this account.",
+    "refreshSubscription": "Refresh status",
+    "checkingSubscription": "Checking subscription...",
+    "subscriptionError": "The subscription status could not be checked. Check your connection or try again.",
+    "viewProgress": "View my achievements and progress",
     "createAccount": "Create account",
     "categoryTitle": "Go Play!",
     "bottomTitle": "Your next adventure is waiting!",
     "bottomDescription": "Create your account and start playing on EduFan."
+  },
+  "progressPage": {
+    "title": "My progress and achievements",
+    "description": "See what you have learned and the challenges waiting for you.",
+    "loading": "Loading your progress...",
+    "loadError": "Your summary could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "summaryTitle": "Your activity summary",
+    "metrics": {
+      "points": "Points",
+      "startedGames": "Games started",
+      "completedGames": "Games completed",
+      "categories": "Categories explored"
+    },
+    "achievementsTitle": "Special achievements",
+    "achievementProgress": "Achievement progress",
+    "unlocked": "Unlocked!",
+    "locked": "In progress",
+    "gamesTitle": "Progress by game",
+    "levelLabel": "Level",
+    "gameProgress": "Game progress",
+    "completed": "Completed",
+    "noGames": "You haven't started a game yet.",
+    "categoriesTitle": "Categories explored",
+    "noCategories": "You haven't explored a category yet. Choose a game to get started!",
+    "achievements": {
+      "firstGame": {
+        "title": "First big step",
+        "description": "Complete your first level."
+      },
+      "categoryExplorer": {
+        "title": "Curious explorer",
+        "description": "Play games in three different categories."
+      },
+      "pointCollector": {
+        "title": "Point shower",
+        "description": "Earn 25 points."
+      },
+      "gameCollector": {
+        "title": "Game collector",
+        "description": "Try five different games."
+      }
+    }
   }
 }

@@ -33,10 +33,25 @@ alter table public.game_content enable row level security;
 
 drop policy if exists "Anyone can read published game content"
   on public.game_content;
-create policy "Anyone can read published game content"
+drop policy if exists "Published content is visible to subscribers or as a demo"
+  on public.game_content;
+drop policy if exists "Subscribers or demos can read published game content"
+  on public.game_content;
+create policy "Subscribers or demos can read published game content"
   on public.game_content for select
   to anon, authenticated
-  using (is_published = true);
+  using (
+    is_published = true
+    and (
+      public.has_active_subscription()
+      or exists (
+        select 1
+          from public.games
+          where games.id = game_content.game_id
+            and games.free_demo_max_level >= game_content.level
+      )
+    )
+  );
 
 revoke all on public.game_content from anon, authenticated;
 grant select on public.game_content to anon, authenticated;

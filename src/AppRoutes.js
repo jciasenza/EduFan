@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Box from "@mui/material/Box";
 import "./App.css";
 import Footer from "./components/Footer";
+import GameAccessRoute from "./components/access/GameAccessRoute";
 import Header from "./components/Header";
 import Home from "./pages/Home/Home";
 import Loading from "./components/ui/Loading";
@@ -12,6 +13,9 @@ const WordCounter = lazy(
 );
 const ScrambledWords = lazy(
   () => import("./games/words/scrambled-words/ScrambledWords"),
+);
+const FirstWordsGame = lazy(
+  () => import("./games/words/first-words/FirstWordsGame"),
 );
 const StoriesGame = lazy(() => import("./games/stories/stories/StoriesGame"));
 const InteractiveStoriesGame = lazy(
@@ -54,6 +58,7 @@ const SpanishGame = lazy(
 );
 const PlayGame = lazy(() => import("./games/memory/memory/PlayGame"));
 const PlusPage = lazy(() => import("./pages/Plus/PlusPage"));
+const ProgressPage = lazy(() => import("./pages/Progress/ProgressPage"));
 const LoginPage = lazy(() => import("./pages/Login/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/Register/RegisterPage"));
 const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
@@ -84,57 +89,109 @@ export default function AppRoutes() {
           <Route path="/" element={<Home />} />
           <Route
             path="/juegos/contador-palabras"
-            element={lazyPage(WordCounter)}
+            element={<GameAccessRoute gameId="word-counter" Component={WordCounter} />}
           />
           <Route
             path="/juegos/palabras-revueltas"
-            element={lazyPage(ScrambledWords)}
+            element={<GameAccessRoute gameId="scrambled-words" Component={ScrambledWords} />}
           />
-          <Route path="/juegos/cuentos" element={lazyPage(StoriesGame)} />
+          <Route
+            path="/juegos/primeras-palabras"
+            element={<GameAccessRoute gameId="first-words" Component={FirstWordsGame} />}
+          />
+          <Route
+            path="/juegos/cuentos"
+            element={<GameAccessRoute gameId="stories" Component={StoriesGame} />}
+          />
           <Route
             path="/juegos/aventuras-interactivas"
-            element={lazyPage(InteractiveStoriesGame)}
+            element={<GameAccessRoute gameId="interactive-stories" Component={InteractiveStoriesGame} />}
           />
-          <Route path="/juegos/adivinanzas" element={lazyPage(RiddlesGame)} />
+          <Route
+            path="/juegos/adivinanzas"
+            element={<GameAccessRoute gameId="riddles" Component={RiddlesGame} />}
+          />
           <Route
             path="/juegos/trabalenguas"
-            element={lazyPage(TongueTwisters)}
+            element={<GameAccessRoute gameId="tongue-twisters" Component={TongueTwisters} />}
           />
-          <Route path="/juegos/matematicas" element={lazyPage(MathGame)} />
+          <Route
+            path="/juegos/matematicas"
+            element={<GameAccessRoute gameId="math-addition" Component={MathGame} />}
+          />
           <Route
             path="/juegos/series-numericas"
-            element={lazyPage(NumberSeriesGame)}
+            element={<GameAccessRoute gameId="number-series" Component={NumberSeriesGame} />}
           />
           <Route
             path="/juegos/multiplicacion-division"
-            element={lazyPage(MultiplicationDivisionGame)}
+            element={<GameAccessRoute gameId="math-multiplication-division" Component={MultiplicationDivisionGame} />}
           />
-          <Route path="/juegos/rompecabezas" element={lazyPage(PuzzleGame)} />
+          <Route
+            path="/juegos/rompecabezas"
+            element={<GameAccessRoute gameId="puzzles" Component={PuzzleGame} />}
+          />
           <Route
             path="/juegos/puzzle-encastre"
-            element={lazyPage(PuzzleGame)}
+            element={<GameAccessRoute gameId="puzzles" Component={PuzzleGame} />}
           />
           <Route
             path="/juegos/completar-imagen"
-            element={lazyPage(PuzzleGame)}
+            element={<GameAccessRoute gameId="puzzles" Component={PuzzleGame} />}
           />
-          <Route path="/juegos/siluetas" element={lazyPage(PuzzleGame)} />
+          <Route
+            path="/juegos/siluetas"
+            element={<GameAccessRoute gameId="puzzles" Component={PuzzleGame} />}
+          />
           <Route
             path="/juegos/figuras-colores"
-            element={lazyPage(DrawingGame)}
+            element={<GameAccessRoute gameId="shapes-colors" Component={DrawingGame} />}
           />
-          <Route path="/juegos/dibujos" element={lazyPage(DrawingGame)} />
-          <Route path="/juegos/canciones" element={lazyPage(SongsGame)} />
-          <Route path="/juegos/arte-musica" element={lazyPage(ArtMusicQuiz)} />
-          <Route path="/juegos/ciencia" element={lazyPage(ScienceGame)} />
+          <Route
+            path="/juegos/dibujos"
+            element={<GameAccessRoute gameId="shapes-colors" Component={DrawingGame} />}
+          />
+          <Route
+            path="/juegos/canciones"
+            element={<GameAccessRoute gameId="songs" Component={SongsGame} />}
+          />
+          <Route
+            path="/juegos/arte-musica"
+            element={<GameAccessRoute gameId="art-music-quiz" Component={ArtMusicQuiz} />}
+          />
+          <Route
+            path="/juegos/ciencia"
+            element={<GameAccessRoute gameId="science" Component={ScienceGame} />}
+          />
           <Route
             path="/juegos/historia-mundial"
-            element={lazyPage(WorldHistoryGame)}
+            element={<GameAccessRoute gameId="world-history" Component={WorldHistoryGame} />}
           />
-          <Route path="/juegos/ingles" element={lazyPage(EnglishGame)} />
-          <Route path="/juegos/espanol" element={lazyPage(SpanishGame)} />
-          <Route path="/juegos/memoria" element={lazyPage(PlayGame)} />
-          <Route path="/juegos/recreo" element={lazyPage(PlayGame)} />
+          <Route
+            path="/juegos/ingles"
+            element={<GameAccessRoute gameId="english" Component={EnglishGame} />}
+          />
+          <Route
+            path="/juegos/espanol"
+            element={<GameAccessRoute gameId="spanish" Component={SpanishGame} />}
+          />
+          <Route
+            path="/juegos/memoria"
+            element={<GameAccessRoute gameId="memory" Component={PlayGame} />}
+          />
+          <Route
+            path="/juegos/recreo"
+            element={<GameAccessRoute gameId="memory" Component={PlayGame} />}
+          />
+          <Route
+            path="/mi-progreso"
+            element={
+              <GameAccessRoute
+                requireSubscription
+                Component={ProgressPage}
+              />
+            }
+          />
           <Route path="/plus" element={lazyPage(PlusPage)} />
           <Route path="/iniciar-sesion" element={lazyPage(LoginPage)} />
           <Route path="/registrarse" element={lazyPage(RegisterPage)} />

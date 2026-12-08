@@ -17,6 +17,9 @@
     "points": "puntos",
     "logout": "Cerrar sesión",
     "pointsSyncError": "No se pudieron guardar los puntos. Revisa la conexión e inténtalo otra vez.",
+    "subscriptionError": "No se pudo verificar la suscripción. Revisa la conexión e inténtalo otra vez.",
+    "myProgress": "Mis logros y progreso",
+    "lockedCategory": "bloqueada; requiere EduFan Plus",
     "openMenu": "Abrir menú de categorías",
     "closeMenu": "Cerrar menú",
     "subscribe": "¡Suscríbete!",
@@ -497,6 +500,7 @@
     },
     "categoryGamesTitle": "Juegos de esta categoría",
     "gameComingSoon": "¡Próximamente!",
+    "plusOnly": "Solo con EduFan Plus",
     "catalogLoading": "Cargando categorías y juegos...",
     "catalogError": "No se pudo cargar el catálogo. Revisa tu conexión e inténtalo otra vez.",
     "catalogRetry": "Reintentar",
@@ -576,10 +580,60 @@
       "scrambledWords": {
         "title": "Palabras revueltas",
         "description": "Ordena las letras y descubre qué palabra se esconde."
+      },
+      "firstWords": {
+        "title": "Misión: primeras palabras",
+        "description": "Aprende las vocales y consonantes y forma tus primeras palabras."
       }
     },
     "categoryTitle": "¡Vamos a jugar!",
     "categoryComingSoon": "Estamos preparando actividades súper divertidas para esta categoría."
+  },
+  "firstWordsGame": {
+    "title": "Misión: primeras palabras",
+    "description": "Descubre las letras, juega con sus sonidos y forma palabras.",
+    "shared": {
+      "level": "Nivel",
+      "points": "Puntos",
+      "exit": "Salir del juego",
+      "round": "Reto",
+      "of": "de",
+      "progress": "Progreso del juego",
+      "contentLoading": "Preparando las letras...",
+      "contentLoadError": "No se pudieron cargar los niveles. Revisa la conexión y que haya cinco niveles publicados.",
+      "progressLoadError": "No se pudo cargar tu progreso guardado. Revisa la conexión e inténtalo otra vez.",
+      "progressSaveError": "No se pudo guardar tu progreso. Revisa la conexión e inténtalo otra vez.",
+      "localContentNotice": "Estás jugando con el contenido de demostración incluido en la app; el banco en la nube no está configurado.",
+      "retry": "Reintentar",
+      "correct": "¡Muy bien!",
+      "tryAgain": "¡Inténtalo otra vez!",
+      "next": "Siguiente",
+      "finishLevel": "Completar nivel",
+      "savingProgress": "Guardando progreso...",
+      "levelComplete": "¡Nivel superado! Ahora sigue",
+      "allLevelsComplete": "¡Completaste los cinco niveles!",
+      "finished": "¡Terminaste el nivel!",
+      "finalScore": "Tu puntaje",
+      "playAgain": "Practicar este nivel",
+      "check": "Comprobar",
+      "buildInstruction": "Toca las fichas en el orden correcto. Puedes tocar una ficha colocada para quitarla.",
+      "answerArea": "Tu palabra",
+      "removeTile": "Quitar ficha",
+      "levelNames": {
+        "vowels": "Las vocales",
+        "consonants": "Las consonantes",
+        "first-letter": "La primera letra",
+        "syllables": "Formar sílabas",
+        "letters": "Formar palabras"
+      },
+      "prompts": {
+        "vowels": "Completa la palabra con la vocal que falta.",
+        "consonants": "Completa la palabra con la consonante que falta.",
+        "first-letter": "¿Con qué letra empieza esta palabra?",
+        "syllables": "Ordena las sílabas para formar la palabra.",
+        "letters": "Ordena las letras para descubrir la palabra."
+      }
+    }
   },
   "worldHistoryGame": {
     "title": "Viajeros del tiempo",
@@ -686,9 +740,58 @@
     "choosePlan": "Elegir este plan",
     "selected": "Plan seleccionado",
     "checkoutUnavailable": "La suscripción todavía no tiene pagos en línea habilitados. Por ahora puedes crear tu cuenta gratis.",
+    "freeAccountStatus": "Estás usando una cuenta gratuita. Puedes probar las demos disponibles.",
+    "subscriberStatus": "EduFan Plus está activo en esta cuenta.",
+    "refreshSubscription": "Actualizar estado",
+    "checkingSubscription": "Verificando suscripción...",
+    "subscriptionError": "No se pudo verificar el estado. Revisa la conexión o vuelve a intentarlo.",
+    "viewProgress": "Ver mis logros y progreso",
     "createAccount": "Crear cuenta",
     "categoryTitle": "¡Vamos a jugar!",
     "bottomTitle": "¡Tu próxima aventura te espera!",
     "bottomDescription": "Crea tu cuenta y empieza a jugar en EduFan."
+  },
+  "progressPage": {
+    "title": "Mi progreso y mis logros",
+    "description": "Mira lo que ya aprendiste y los desafíos que te esperan.",
+    "loading": "Cargando tu progreso...",
+    "loadError": "No se pudo cargar el resumen. Revisa la conexión e inténtalo otra vez.",
+    "retry": "Reintentar",
+    "summaryTitle": "Resumen de tu actividad",
+    "metrics": {
+      "points": "Puntos",
+      "startedGames": "Juegos iniciados",
+      "completedGames": "Juegos completados",
+      "categories": "Categorías exploradas"
+    },
+    "achievementsTitle": "Logros especiales",
+    "achievementProgress": "Progreso del logro",
+    "unlocked": "¡Conseguido!",
+    "locked": "En camino",
+    "gamesTitle": "Avance por juego",
+    "levelLabel": "Nivel",
+    "gameProgress": "Progreso del juego",
+    "completed": "Completado",
+    "noGames": "Todavía no empezaste ningún juego.",
+    "categoriesTitle": "Categorías exploradas",
+    "noCategories": "Todavía no exploraste ninguna categoría. ¡Elige un juego para empezar!",
+    "achievements": {
+      "firstGame": {
+        "title": "Primer gran paso",
+        "description": "Completa tu primer nivel."
+      },
+      "categoryExplorer": {
+        "title": "Explorador curioso",
+        "description": "Juega en tres categorías diferentes."
+      },
+      "pointCollector": {
+        "title": "Lluvia de puntos",
+        "description": "Consigue 25 puntos."
+      },
+      "gameCollector": {
+        "title": "Gran coleccionista",
+        "description": "Prueba cinco juegos diferentes."
+      }
+    }
   }
 }

@@ -1,0 +1,224 @@
+.progress-page {
+  flex: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 34px auto 54px;
+}
+
+.progress-heading {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.progress-heading h1.MuiTypography-root {
+  margin: 0;
+  color: #43b9ae;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.progress-heading p.MuiTypography-root {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.progress-metric.MuiCard-root {
+  min-height: 132px;
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.progress-metric h2.MuiTypography-root {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.progress-metric strong {
+  color: #6254e8;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.progress-achievements,
+.progress-games,
+.progress-categories {
+  margin-top: 38px;
+}
+
+.progress-achievements > h2,
+.progress-games > h2,
+.progress-categories > h2 {
+  margin: 0 0 18px;
+  color: #43b9ae;
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.progress-achievement-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.progress-achievement.MuiCard-root {
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.progress-achievement.is-unlocked {
+  border-color: #43b9ae;
+  background: var(--surface);
+}
+
+.progress-achievement-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #9289b7;
+}
+
+.progress-achievement.is-unlocked .progress-achievement-icon {
+  background: #e85a9b;
+}
+
+.progress-achievement-icon svg {
+  font-size: 27px;
+}
+
+.progress-achievement h3.MuiTypography-root {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.progress-achievement p.MuiTypography-root {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress-achievement .MuiLinearProgress-root {
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.progress-achievement > strong {
+  color: #6254e8;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.progress-game-list {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-game.MuiCard-root {
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.6fr) auto;
+  align-items: center;
+  gap: 16px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.progress-game h3.MuiTypography-root {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.progress-game p.MuiTypography-root {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.progress-game .MuiLinearProgress-root {
+  height: 8px;
+  border-radius: 8px;
+}
+
+.progress-game > strong {
+  color: #43b9ae;
+  font-size: 13px;
+}
+
+.progress-categories ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.progress-categories li {
+  padding: 8px 14px;
+  border-radius: 20px;
+  color: #fff;
+  background: #6254e8;
+  font-weight: 800;
+}
+
+.progress-categories > p.MuiTypography-root {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .progress-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .progress-page {
+    width: calc(100% - 28px);
+    margin-top: 24px;
+  }
+
+  .progress-achievement.MuiCard-root {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .progress-game.MuiCard-root {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .progress-game .MuiLinearProgress-root {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .progress-achievement > strong {
+    grid-column: 2;
+  }
+}

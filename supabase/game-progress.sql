@@ -56,10 +56,12 @@ alter table public.user_game_progress enable row level security;
 
 drop policy if exists "Users can read their own game progress"
   on public.user_game_progress;
-create policy "Users can read their own game progress"
+drop policy if exists "Subscribers can read their own game progress"
+  on public.user_game_progress;
+create policy "Subscribers can read their own game progress"
   on public.user_game_progress for select
   to authenticated
-  using (auth.uid() = user_id);
+  using (auth.uid() = user_id and public.has_active_subscription());
 
 revoke all on public.user_game_progress from anon, authenticated;
 grant select on public.user_game_progress to authenticated;
@@ -87,7 +89,8 @@ begin
     'songs', 'stories', 'riddles', 'tongue-twisters', 'memory',
     'shapes-colors', 'math-addition', 'number-series',
     'scrambled-words', 'science', 'world-history', 'english', 'spanish', 'puzzles',
-    'art-music-quiz', 'interactive-stories', 'math-multiplication-division'
+    'art-music-quiz', 'interactive-stories', 'math-multiplication-division',
+    'first-words'
   ) then
     raise exception 'Unknown game';
   end if;
@@ -106,6 +109,18 @@ begin
         and is_published = true
   ) then
     raise exception 'Published game level not found';
+  end if;
+
+  if not public.has_active_subscription() then
+    if not exists (
+      select 1
+        from public.games
+        where id = p_game_id
+          and free_demo_max_level >= p_level
+    ) then
+      raise exception 'Active subscription required';
+    end if;
+    return p_level;
   end if;
 
   insert into public.user_game_progress

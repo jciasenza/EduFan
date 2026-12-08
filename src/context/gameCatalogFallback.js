@@ -1,3 +1,5 @@
+import { freeDemoLevelLimits } from "../config/gameAccess";
+
 export const fallbackCategories = [
   { id: "art-music", key: "artMusic", icon: "Palette", color: "coral" },
   { id: "stories", key: "stories", icon: "MenuBook", color: "orange" },
@@ -48,6 +50,8 @@ export const fallbackGames = [
   {
     id: "stories",
     category_id: "stories",
+    free_demo_max_level: freeDemoLevelLimits.stories,
+    freeDemoMaxLevel: freeDemoLevelLimits.stories,
     key: "stories",
     icon: "AutoStories",
     color: "pink",
@@ -64,6 +68,8 @@ export const fallbackGames = [
   {
     id: "riddles",
     category_id: "riddles",
+    free_demo_max_level: freeDemoLevelLimits.riddles,
+    freeDemoMaxLevel: freeDemoLevelLimits.riddles,
     key: "riddles",
     icon: "QuestionAnswer",
     color: "purple",
@@ -160,6 +166,8 @@ export const fallbackGames = [
   {
     id: "math-addition",
     category_id: "math",
+    free_demo_max_level: freeDemoLevelLimits["math-addition"],
+    freeDemoMaxLevel: freeDemoLevelLimits["math-addition"],
     key: "addition",
     icon: "Calculate",
     color: "green",
@@ -196,6 +204,16 @@ export const fallbackGames = [
     icon: "TextFields",
     color: "blue",
     route: "/juegos/palabras-revueltas",
+  },
+  {
+    id: "first-words",
+    category_id: "words",
+    free_demo_max_level: freeDemoLevelLimits["first-words"],
+    freeDemoMaxLevel: freeDemoLevelLimits["first-words"],
+    key: "firstWords",
+    icon: "Abc",
+    color: "teal",
+    route: "/juegos/primeras-palabras",
   },
 ];
 

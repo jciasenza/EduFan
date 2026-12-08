@@ -3,6 +3,18 @@
   padding-bottom: 48px;
 }
 
+.plus-subscription-status.MuiAlert-root {
+  width: min(1120px, calc(100% - 48px));
+  margin: 20px auto 0;
+  border-radius: 16px;
+}
+
+.plus-progress-link {
+  display: flex;
+  justify-content: center;
+  margin: 12px auto 0;
+}
+
 .plus-hero {
   position: relative;
   min-height: 360px;

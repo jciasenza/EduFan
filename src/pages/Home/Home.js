@@ -8,8 +8,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useAuth } from "../../context/AuthContext";
-import { ArrowForward, Star } from "@mui/icons-material";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowForward, Lock, Star } from "@mui/icons-material";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { useGameCatalog } from "../../context/GameCatalogContext";
 import AppButton from "../../components/ui/AppButton";
@@ -29,7 +29,7 @@ export default function Home() {
   } = useGameCatalog();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { user } = useAuth();
+  const { user, isSubscriber, subscriptionLoading } = useAuth();
   const selectedCategory = searchParams.get("category");
   const selectedCategoryData = categories.find(
     ({ id }) => id === selectedCategory,
@@ -37,6 +37,15 @@ export default function Home() {
   const selectedGames = selectedCategoryData
     ? games.filter((game) => game.category_id === selectedCategoryData.id)
     : [];
+  const selectedCategoryHasDemo = selectedGames.some(
+    (game) => game.freeDemoMaxLevel > 0,
+  );
+  const selectedCategoryLocked = Boolean(selectedCategoryData)
+    && !subscriptionLoading
+    && !isSubscriber
+    && !selectedCategoryHasDemo;
+
+  if (selectedCategoryLocked) return <Navigate to="/plus" replace />;
 
   return (
     <main className="kids-home">
@@ -87,25 +96,32 @@ export default function Home() {
               {selectedGames.map((game) => {
                 const GameIcon = getCatalogIcon(game.icon);
                 const coverImageUrl = getGameCoverUrl(game.id);
+                const isLocked = !subscriptionLoading
+                  && !isSubscriber
+                  && !game.freeDemoMaxLevel;
                 const cardContent = (
                   <GameCardContent
                     Icon={GameIcon}
                     game={game}
                     coverImageUrl={coverImageUrl}
                     comingSoonLabel={!game.route && t.gameComingSoon}
+                    locked={isLocked}
+                    lockedLabel={t.plusOnly}
                   />
                 );
 
                 return (
                   <Card
-                    className={`available-game-card game-card-${game.color}`}
+                    className={`available-game-card game-card-${game.color}${isLocked ? " is-locked" : ""}`}
                     key={game.id}
                   >
                     {game.route ? (
                       <CardActionArea
                         component={Link}
-                        to={game.route}
-                        aria-label={game.title}
+                        to={isLocked ? "/plus" : game.route}
+                        aria-label={isLocked
+                          ? `${game.title}: ${t.plusOnly}`
+                          : game.title}
                       >
                         {cardContent}
                       </CardActionArea>
@@ -190,15 +206,23 @@ export default function Home() {
             <div className="game-card-grid">
               {categories.map((category) => {
                 const GameIcon = getCatalogIcon(category.icon);
+                const categoryHasDemo = games.some((game) => (
+                  game.category_id === category.id && game.freeDemoMaxLevel > 0
+                ));
+                const isLocked = !subscriptionLoading
+                  && !isSubscriber
+                  && !categoryHasDemo;
                 return (
                   <Card
-                    className={`game-category-card game-card-${category.color}`}
+                    className={`game-category-card game-card-${category.color}${isLocked ? " is-locked" : ""}`}
                     key={category.id}
                   >
                     <CardActionArea
                       component={Link}
-                      to={`/?category=${category.id}`}
-                      aria-label={category.title}
+                      to={isLocked ? "/plus" : `/?category=${category.id}`}
+                      aria-label={isLocked
+                        ? `${category.title}: ${t.plusOnly}`
+                        : category.title}
                     >
                       <Box className="game-card-art" aria-hidden="true">
                         <span className="game-card-spark spark-one" />
@@ -215,6 +239,11 @@ export default function Home() {
                               loading="lazy"
                               onError={(event) => event.currentTarget.remove()}
                             />
+                          )}
+                          {isLocked && (
+                            <span className="game-access-lock">
+                              <Lock aria-hidden="true" />
+                            </span>
                           )}
                       </Box>
                       <Box className="game-card-caption">
@@ -254,6 +283,7 @@ const gameCoverFiles = {
   "art-music-quiz": "art-music-quiz.png",
   english: "english.png",
   "interactive-stories": "interactive-stories.png",
+  "first-words": "first-words.png",
   "math-addition": "math-addition.png",
   "math-multiplication-division": "math-multiplication-division.png",
   memory: "memory.png",
@@ -282,7 +312,14 @@ function getGameCoverUrl(gameId) {
   return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/edufan-game-assets/games/covers/${imageFile}`;
 }
 
-function GameCardContent({ Icon, game, coverImageUrl, comingSoonLabel }) {
+function GameCardContent({
+  Icon,
+  game,
+  coverImageUrl,
+  comingSoonLabel,
+  locked,
+  lockedLabel,
+}) {
   const [coverImageFailed, setCoverImageFailed] = React.useState(false);
 
   return (
@@ -305,6 +342,11 @@ function GameCardContent({ Icon, game, coverImageUrl, comingSoonLabel }) {
             }}
           />
         )}
+        {locked && (
+          <span className="game-access-lock">
+            <Lock aria-hidden="true" />
+          </span>
+        )}
       </Box>
       <Box className="game-card-caption">
         <Typography component="h3">{game.title}</Typography>
@@ -312,6 +354,11 @@ function GameCardContent({ Icon, game, coverImageUrl, comingSoonLabel }) {
         {comingSoonLabel && (
           <Typography component="span" className="game-coming-soon-label">
             {comingSoonLabel}
+          </Typography>
+        )}
+        {locked && (
+          <Typography component="span" className="game-locked-label">
+            {lockedLabel}
           </Typography>
         )}
       </Box>

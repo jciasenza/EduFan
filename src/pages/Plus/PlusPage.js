@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { Alert, Box, Card, Typography } from "@mui/material";
+import { Alert, Box, Button, Card, Typography } from "@mui/material";
 import {
   AllInclusive,
   AutoAwesome,
@@ -29,7 +29,13 @@ export default function PlusPage() {
   const { translations } = useLanguage();
   const t = translations.plusPage || {};
   const [selectedPlan, setSelectedPlan] = useState(null);
-  const { user } = useAuth();
+  const {
+    user,
+    isSubscriber,
+    subscriptionLoading,
+    subscriptionError,
+    refreshSubscription,
+  } = useAuth();
   const navigate = useNavigate();
   const plans = [
     {
@@ -90,6 +96,37 @@ export default function PlusPage() {
           <div className="plus-star plus-star--two">✦</div>
         </div>
       </section>
+
+      {user && (
+        <Alert
+          className="plus-subscription-status"
+          severity={subscriptionError ? "error" : isSubscriber ? "success" : "info"}
+          role="status"
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              disabled={subscriptionLoading}
+              onClick={refreshSubscription}
+            >
+              {subscriptionLoading ? t.checkingSubscription : t.refreshSubscription}
+            </Button>
+          }
+        >
+          {subscriptionError
+            ? t.subscriptionError
+            : isSubscriber
+              ? t.subscriberStatus
+              : t.freeAccountStatus}
+        </Alert>
+      )}
+      {user && isSubscriber && (
+        <div className="plus-progress-link">
+          <AppButton component={Link} to="/mi-progreso" variant="secondary">
+            {t.viewProgress}
+          </AppButton>
+        </div>
+      )}
 
       <section
         className="plus-benefits-section"

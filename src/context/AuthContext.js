@@ -27,6 +27,10 @@ export function AuthProvider({ children }) {
   const [points, setPoints] = useState(0);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [pointsSyncError, setPointsSyncError] = useState(false);
+  const [isSubscriber, setIsSubscriber] = useState(false);
+  const [subscriptionLoading, setSubscriptionLoading] = useState(false);
+  const [subscriptionError, setSubscriptionError] = useState(false);
+  const subscriptionRequest = useRef(0);
   const currentUser = useRef(user);
   currentUser.current = user;
 
@@ -39,11 +43,15 @@ export function AuthProvider({ children }) {
     let active = true;
     const applySession = (session) => {
       if (!active) return;
-      setUser(session?.user || null);
-      if (!session?.user) {
+      const nextUser = session?.user || null;
+      if (currentUser.current?.id !== nextUser?.id) {
         setPoints(0);
         setPointsSyncError(false);
+        setIsSubscriber(false);
+        setSubscriptionLoading(Boolean(nextUser));
+        setSubscriptionError(false);
       }
+      setUser(nextUser);
       setLoading(false);
     };
 
@@ -73,8 +81,56 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  const refreshSubscription = useCallback(async () => {
+    const requestId = ++subscriptionRequest.current;
+    if (!supabase || !user) {
+      setIsSubscriber(false);
+      setSubscriptionLoading(false);
+      setSubscriptionError(false);
+      return;
+    }
+
+    setSubscriptionLoading(true);
+    setSubscriptionError(false);
+    try {
+      const { data, error } = await supabase
+        .from("user_subscriptions")
+        .select("status, expires_at")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw error;
+
+      if (requestId === subscriptionRequest.current) {
+        const isActive = data?.status === "active"
+          && (!data.expires_at || new Date(data.expires_at).getTime() > Date.now());
+        setIsSubscriber(isActive);
+      }
+    } catch (error) {
+      console.error("Could not load subscription status:", error);
+      if (requestId === subscriptionRequest.current) {
+        setIsSubscriber(false);
+        setSubscriptionError(true);
+      }
+    } finally {
+      if (requestId === subscriptionRequest.current) {
+        setSubscriptionLoading(false);
+      }
+    }
+  }, [user]);
+
   useEffect(() => {
-    if (!supabase || !user) return undefined;
+    refreshSubscription();
+    return () => {
+      subscriptionRequest.current += 1;
+    };
+  }, [refreshSubscription]);
+
+  useEffect(() => {
+    if (!supabase || !user || !isSubscriber) {
+      setPoints(0);
+      setPointsSyncError(false);
+      return undefined;
+    }
 
     let active = true;
     supabase
@@ -98,7 +154,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, isSubscriber]);
 
   const signUp = useCallback(async (name, email, password) => {
     if (!supabase) throw new Error("Supabase no está configurado.");
@@ -139,7 +195,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const awardPoint = useCallback(async (gameId) => {
-    if (!supabase || !user) return false;
+    if (!supabase || !user || !isSubscriber) return false;
 
     try {
       const { data, error } = await supabase.rpc("award_point", {
@@ -161,7 +217,7 @@ export function AuthProvider({ children }) {
       if (currentUser.current?.id === user.id) setPointsSyncError(true);
       return false;
     }
-  }, [user]);
+  }, [isSubscriber, user]);
 
   const value = useMemo(() => ({
     user,
@@ -169,6 +225,10 @@ export function AuthProvider({ children }) {
     loading,
     isConfigured: Boolean(supabase),
     pointsSyncError,
+    isSubscriber,
+    subscriptionLoading,
+    subscriptionError,
+    refreshSubscription,
     signUp,
     signIn,
     requestPasswordReset,
@@ -180,6 +240,10 @@ export function AuthProvider({ children }) {
     points,
     loading,
     pointsSyncError,
+    isSubscriber,
+    subscriptionLoading,
+    subscriptionError,
+    refreshSubscription,
     signUp,
     signIn,
     requestPasswordReset,

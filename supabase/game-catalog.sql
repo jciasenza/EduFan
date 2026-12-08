@@ -28,6 +28,10 @@ create table if not exists public.games (
   updated_at timestamptz not null default now()
 );
 
+alter table public.games
+  add column if not exists free_demo_max_level integer not null default 0
+  check (free_demo_max_level >= 0);
+
 alter table public.game_categories enable row level security;
 alter table public.games enable row level security;
 
@@ -111,7 +115,8 @@ values
   ('number-series', 'math', 'Series numéricas', 'Number sequences', 'Descubre el patrón y encuentra el número que falta.', 'Find the pattern and discover the missing number.', 'AutoStories', 'green', '/juegos/series-numericas', 15),
   ('math-multiplication-division', 'math', 'Multiplicaciones y divisiones', 'Multiplication and division', 'Resuelve multiplicaciones y divisiones jugando.', 'Practice multiplication and division through play.', 'Calculate', 'coral', '/juegos/multiplicacion-division', 16),
   ('word-counter', 'words', 'Contador de palabras y letras', 'Word and letter counter', 'Escribe un texto y cuenta sus palabras y letras.', 'Write some text and count its words and letters.', 'Abc', 'blue', '/juegos/contador-palabras', 17),
-  ('scrambled-words', 'words', 'Palabras revueltas', 'Scrambled words', 'Ordena las letras y descubre qué palabra se esconde.', 'Put the letters in order and reveal the hidden word.', 'TextFields', 'blue', '/juegos/palabras-revueltas', 18)
+  ('scrambled-words', 'words', 'Palabras revueltas', 'Scrambled words', 'Ordena las letras y descubre qué palabra se esconde.', 'Put the letters in order and reveal the hidden word.', 'TextFields', 'blue', '/juegos/palabras-revueltas', 18),
+  ('first-words', 'words', 'Misión: primeras palabras', 'First words mission', 'Aprende las vocales y consonantes y forma tus primeras palabras.', 'Learn vowels and consonants and build your first words.', 'Abc', 'teal', '/juegos/primeras-palabras', 19)
 on conflict (id) do update
 set category_id = excluded.category_id,
     title_es = excluded.title_es,

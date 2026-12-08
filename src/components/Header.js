@@ -7,6 +7,7 @@ import {
   EmojiEvents,
   Login,
   LightMode,
+  Lock,
   Logout,
   Menu as MenuIcon,
   WorkspacePremium,
@@ -37,11 +38,14 @@ const categoryRoutes = {
 
 export default function Header() {
   const { language, setLanguage, translations } = useLanguage();
-  const { categories } = useGameCatalog();
+  const { categories, games } = useGameCatalog();
   const {
     user,
     points,
     pointsSyncError,
+    isSubscriber,
+    subscriptionLoading,
+    subscriptionError,
     signOut,
   } = useAuth();
   const { themeMode, toggleTheme } = useTheme();
@@ -78,14 +82,18 @@ export default function Header() {
     setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
-  const openCategory = (categoryId) => {
+  const openCategory = (categoryId, isLocked = false) => {
     setMobileMenuOpen(false);
-    navigate(`/?category=${categoryId}`);
+    navigate(isLocked ? "/plus" : `/?category=${categoryId}`);
   };
 
   const categoryLinks = () =>
     categories.map(({ id, title, icon, color }) => {
       const CategoryIcon = getCatalogIcon(icon);
+      const categoryHasDemo = games.some((game) => (
+        game.category_id === id && game.freeDemoMaxLevel > 0
+      ));
+      const isLocked = !subscriptionLoading && !isSubscriber && !categoryHasDemo;
       const active =
         location.pathname === categoryRoutes[id] ||
         (id === "memory" && location.pathname === "/juegos/recreo") ||
@@ -99,11 +107,14 @@ export default function Header() {
         <button
           key={id}
           type="button"
-          className={`category-link category-${color}${active ? " active" : ""}`}
-          onClick={() => openCategory(id)}
+          className={`category-link category-${color}${active ? " active" : ""}${isLocked ? " is-locked" : ""}${subscriptionLoading ? " is-checking" : ""}`}
+          disabled={subscriptionLoading}
+          aria-label={isLocked ? `${title}: ${t.lockedCategory}` : title}
+          onClick={() => openCategory(id, isLocked)}
         >
           <CategoryIcon aria-hidden="true" />
           <span>{title}</span>
+          {isLocked && <Lock className="category-link-lock" aria-hidden="true" />}
         </button>
       );
     });
@@ -163,10 +174,12 @@ export default function Header() {
       </AppButton>
       {user ? (
         <div className="header-account">
-          <span className="header-points" aria-label={`${t.points}: ${points}`}>
-            <EmojiEvents aria-hidden="true" />
-            {points} {t.points}
-          </span>
+          {isSubscriber && (
+            <span className="header-points" aria-label={`${t.points}: ${points}`}>
+              <EmojiEvents aria-hidden="true" />
+              {points} {t.points}
+            </span>
+          )}
           <button
             type="button"
             className="header-user-menu-trigger"
@@ -192,9 +205,13 @@ export default function Header() {
           {t.login}
         </AppButton>
       )}
-      {(pointsSyncError || authActionError) && (
+      {(pointsSyncError || subscriptionError || authActionError) && (
         <Alert className="header-points-error" severity="error" role="alert">
-          {authActionError ? t.authError : t.pointsSyncError}
+          {authActionError
+            ? t.authError
+            : subscriptionError
+              ? t.subscriptionError
+              : t.pointsSyncError}
         </Alert>
       )}
     </div>
@@ -258,6 +275,16 @@ export default function Header() {
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         PaperProps={{ className: "header-account-menu" }}
       >
+        {isSubscriber && (
+          <MenuItem
+            component={Link}
+            to="/mi-progreso"
+            onClick={closeAccountMenu}
+          >
+            <EmojiEvents aria-hidden="true" />
+            {t.myProgress}
+          </MenuItem>
+        )}
         <MenuItem onClick={handleSignOut}>
           <Logout aria-hidden="true" />
           {t.logout}

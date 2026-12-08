@@ -1,4 +1,5 @@
 import supabase from "../lib/supabaseClient";
+import { freeDemoLevelLimits } from "../config/gameAccess";
 
 function getLocalCompletedLevel(gameId) {
   const storedProgress = localStorage.getItem(`game-progress:${gameId}:1`);
@@ -48,6 +49,13 @@ export async function loadGameLevels({
     }
   } else if (!Object.values(levels).every(validateContent)) {
     throw new Error(`Local ${gameId} content has an invalid format.`);
+  } else {
+    const demoMaxLevel = freeDemoLevelLimits[gameId] || 0;
+    const demoLevels = {};
+    Object.entries(levels).forEach(([level, content]) => {
+      if (Number(level) <= demoMaxLevel) demoLevels[level] = content;
+    });
+    levels = demoLevels;
   }
 
   const publishedLevels = Object.keys(levels).map(Number).sort((a, b) => a - b);
