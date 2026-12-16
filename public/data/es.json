@@ -23,7 +23,9 @@
     "openMenu": "Abrir menú de categorías",
     "closeMenu": "Cerrar menú",
     "subscribe": "¡Suscríbete!",
+    "myPlan": "Mi plan",
     "login": "Iniciar",
+    "admin": "Administración",
     "categories": {
       "songs": "Canciones",
       "artMusic": "Arte y música",
@@ -501,6 +503,25 @@
     "categoryGamesTitle": "Juegos de esta categoría",
     "gameComingSoon": "¡Próximamente!",
     "plusOnly": "Solo con EduFan Plus",
+    "pointsSyncError": "No se pudieron cargar los puntos para verificar el desbloqueo.",
+    "achievementSyncError": "No se pudieron cargar los logros para verificar los desbloqueos.",
+    "unlockAtPoints": "Desbloquea con {points} puntos",
+    "plusUnlockAtPoints": "Con Plus: desbloquea con {points} puntos",
+    "unlockAtAchievement": "Desbloquea con el logro «{achievement}»",
+    "plusUnlockAtAchievement": "Con Plus: desbloquea con el logro «{achievement}»",
+    "unlockAtPointsOrAchievement": "Desbloquea con {points} puntos o el logro «{achievement}»",
+    "plusUnlockAtPointsOrAchievement": "Con Plus: desbloquea con {points} puntos o el logro «{achievement}»",
+    "categoryUnlockRule": "Categoría: {rule}",
+    "gameUnlockRule": "Juego: {rule}",
+    "gameLockedAtPoints": "Este juego se desbloquea al alcanzar {points} puntos.",
+    "unlockDialogTitle": "¡Lo lograste!",
+    "unlockDialogDescription": "¡Desbloqueaste contenido y logros nuevos! Seguí jugando para descubrir más.",
+    "unlockedCategory": "Categoría",
+    "unlockedGame": "Juego",
+    "unlockedCategoriesTitle": "Categorías desbloqueadas",
+    "unlockedGamesTitle": "Juegos desbloqueados",
+    "unlockedAchievementsTitle": "Logros conseguidos",
+    "closeUnlockDialog": "¡A jugar!",
     "catalogLoading": "Cargando categorías y juegos...",
     "catalogError": "No se pudo cargar el catálogo. Revisa tu conexión e inténtalo otra vez.",
     "catalogRetry": "Reintentar",
@@ -712,20 +733,22 @@
   "plusPage": {
     "eyebrow": "EduFan Plus",
     "title": "¡Más juegos, más diversión!",
-    "description": "Desbloquea todo EduFan y sigue aprendiendo a tu propio ritmo.",
+    "description": "Supera retos, suma puntos y abre nuevas aventuras a tu ritmo.",
     "viewPlans": "Ver planes",
     "benefitsTitle": "Una aventura llena de beneficios",
-    "benefitsDescription": "Todo lo que necesitas para aprender, jugar y seguir creciendo.",
+    "benefitsDescription": "EduFan Plus acompaña cada logro y guarda el avance del jugador.",
     "benefits": {
-      "allGames": "Todas las categorías desbloqueadas",
-      "unlimitedLevels": "Niveles ilimitados",
+      "allGames": "Categorías y juegos que se desbloquean con puntos",
+      "unlimitedLevels": "Niveles nuevos al completar retos",
       "adFree": "Sin publicidad",
-      "specialAchievements": "Logros especiales",
-      "weeklyContent": "Contenido nuevo semanal",
+      "specialAchievements": "Logros para celebrar tu avance",
+      "weeklyContent": "Más juegos y retos por descubrir",
       "cloudProgress": "Progreso guardado en la nube"
     },
     "plansTitle": "Elige tu plan",
-    "plansDescription": "La misma diversión completa, con la opción que mejor te quede.",
+    "plansDescription": "Cada plan acompaña tu avance sin saltarse los logros.",
+    "progressionNote": "Completa juegos para ganar puntos: al alcanzar cada meta se abren nuevos juegos y categorías.",
+    "demoNote": "Prueba gratis dos juegos: Primeras palabras y Sumas y restas, con un nivel de cada uno.",
     "plans": {
       "monthly": "Plan mensual",
       "yearly": "Plan anual"
@@ -739,17 +762,76 @@
     "popular": "¡Mejor precio!",
     "choosePlan": "Elegir este plan",
     "selected": "Plan seleccionado",
-    "checkoutUnavailable": "La suscripción todavía no tiene pagos en línea habilitados. Por ahora puedes crear tu cuenta gratis.",
+    "activateForTesting": "Activar para probar",
+    "activating": "Activando plan...",
+    "activatingNotice": "Estamos activando tu plan de prueba...",
+    "testPlanNotice": "Plan de prueba activo. No se realizará ningún cobro.",
+    "signInToActivate": "Inicia sesión para activar este plan de prueba.",
+    "activationError": "No se pudo activar el plan. Revisa la conexión e inténtalo otra vez.",
+    "login": "Iniciar sesión",
     "freeAccountStatus": "Estás usando una cuenta gratuita. Puedes probar las demos disponibles.",
     "subscriberStatus": "EduFan Plus está activo en esta cuenta.",
+    "activePlan": "Plus {plan}",
+    "planNames": {
+      "monthly": "mensual",
+      "yearly": "anual"
+    },
+    "expiresOn": "Vence el {date}",
+    "noExpiry": "Sin vencimiento",
     "refreshSubscription": "Actualizar estado",
     "checkingSubscription": "Verificando suscripción...",
     "subscriptionError": "No se pudo verificar el estado. Revisa la conexión o vuelve a intentarlo.",
+    "pointsSyncError": "No se pudieron cargar tus puntos. Revisa la conexión e inténtalo otra vez.",
+    "gameLockedAtPoints": "Este juego se desbloquea al alcanzar {points} puntos.",
     "viewProgress": "Ver mis logros y progreso",
     "createAccount": "Crear cuenta",
     "categoryTitle": "¡Vamos a jugar!",
     "bottomTitle": "¡Tu próxima aventura te espera!",
-    "bottomDescription": "Crea tu cuenta y empieza a jugar en EduFan."
+    "bottomDescription": "Prueba la demo y, con Plus, gana puntos para descubrir más juegos."
+  },
+  "myPlanPage": {
+    "title": "Mi plan",
+    "description": "Consulta el estado de tu plan EduFan Plus y cuándo vence.",
+    "updatePlan": "Actualizar plan",
+    "viewPlans": "Ver planes",
+    "viewProgress": "Ver mis logros y progreso",
+    "signInPrompt": "Inicia sesión para consultar tu plan.",
+    "login": "Iniciar sesión"
+  },
+  "adminPage": {
+    "title": "Panel administrativo",
+    "description": "Consulta las cuentas, sus suscripciones y el progreso de cada jugador.",
+    "loading": "Verificando acceso administrativo...",
+    "roleError": "No se pudo verificar tu rol administrativo. Recarga la página e inténtalo otra vez.",
+    "accessDenied": "Esta sección está disponible únicamente para cuentas administradoras.",
+    "refresh": "Actualizar",
+    "loadError": "No se pudieron cargar las cuentas. Revisa los permisos de Supabase e inténtalo otra vez.",
+    "accounts": "Cuentas",
+    "noAccounts": "Todavía no hay cuentas registradas.",
+    "unnamed": "Sin nombre",
+    "activePlan": "{plan} activo",
+    "freePlan": "Sin plan activo",
+    "editTitle": "Editar cuenta",
+    "displayName": "Nombre visible",
+    "plan": "Plan de prueba",
+    "noPlan": "Sin plan",
+    "plans": {
+      "monthly": "Mensual",
+      "yearly": "Anual"
+    },
+    "activeSubscription": "Suscripción activa",
+    "saving": "Guardando...",
+    "save": "Guardar cambios",
+    "saveError": "No se pudieron guardar los cambios. Inténtalo otra vez.",
+    "saved": "Cuenta actualizada.",
+    "progressTitle": "Progreso del jugador",
+    "points": "Puntos",
+    "role": "Rol",
+    "expires": "Vence",
+    "noExpiry": "Sin vencimiento",
+    "volume": "Volumen",
+    "level": "Nivel completado",
+    "noProgress": "Esta cuenta todavía no tiene progreso guardado."
   },
   "progressPage": {
     "title": "Mi progreso y mis logros",
@@ -762,7 +844,11 @@
       "points": "Puntos",
       "startedGames": "Juegos iniciados",
       "completedGames": "Juegos completados",
-      "categories": "Categorías exploradas"
+      "completedLevels": "Niveles completados",
+      "categories": "Categorías exploradas",
+      "unlockedCategories": "Categorías desbloqueadas",
+      "unlockedGames": "Juegos desbloqueados",
+      "earnedAchievements": "Logros cumplidos"
     },
     "achievementsTitle": "Logros especiales",
     "achievementProgress": "Progreso del logro",
@@ -775,6 +861,10 @@
     "noGames": "Todavía no empezaste ningún juego.",
     "categoriesTitle": "Categorías exploradas",
     "noCategories": "Todavía no exploraste ninguna categoría. ¡Elige un juego para empezar!",
+    "unlockedCategoriesTitle": "Categorías desbloqueadas",
+    "noUnlockedCategories": "Todavía no hay categorías desbloqueadas.",
+    "unlockedGamesTitle": "Juegos desbloqueados",
+    "noUnlockedGames": "Todavía no hay juegos desbloqueados.",
     "achievements": {
       "firstGame": {
         "title": "Primer gran paso",
@@ -791,6 +881,14 @@
       "gameCollector": {
         "title": "Gran coleccionista",
         "description": "Prueba cinco juegos diferentes."
+      },
+      "levelCollector": {
+        "title": "Gran explorador",
+        "description": "Completa diez niveles."
+      },
+      "hundredPoints": {
+        "title": "Centenario",
+        "description": "Consigue 100 puntos."
       }
     }
   }

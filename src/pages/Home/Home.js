@@ -9,9 +9,16 @@ import {
 } from "@mui/material";
 import { useAuth } from "../../context/AuthContext";
 import { ArrowForward, Lock, Star } from "@mui/icons-material";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { useGameCatalog } from "../../context/GameCatalogContext";
+import {
+  canAccessEntry,
+  canAccessGameEntry,
+  getAchievementTitles,
+  getUnlockRequirementText,
+  sortUnlockEntries,
+} from "../../config/gameAccess";
 import AppButton from "../../components/ui/AppButton";
 import getCatalogIcon from "../../components/games/catalogIcons";
 import Loading from "../../components/ui/Loading";
@@ -20,6 +27,7 @@ import "./Home.css";
 export default function Home() {
   const { translations } = useLanguage();
   const t = translations.home || {};
+  const achievementTitles = getAchievementTitles(translations);
   const {
     categories,
     games,
@@ -27,9 +35,18 @@ export default function Home() {
     error: catalogError,
     retry,
   } = useGameCatalog();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { user, isSubscriber, subscriptionLoading } = useAuth();
+  const {
+    loading: authLoading,
+    points,
+    pointsLoading,
+    pointsSyncError,
+    isSubscriber,
+    subscriptionLoading,
+    achievements,
+    achievementsLoading,
+    achievementsError,
+  } = useAuth();
   const selectedCategory = searchParams.get("category");
   const selectedCategoryData = categories.find(
     ({ id }) => id === selectedCategory,
@@ -40,12 +57,49 @@ export default function Home() {
   const selectedCategoryHasDemo = selectedGames.some(
     (game) => game.freeDemoMaxLevel > 0,
   );
-  const selectedCategoryLocked = Boolean(selectedCategoryData)
-    && !subscriptionLoading
-    && !isSubscriber
-    && !selectedCategoryHasDemo;
+  if (
+    authLoading
+    || subscriptionLoading
+    || (isSubscriber && (pointsLoading || achievementsLoading))
+  ) {
+    return <Loading />;
+  }
 
-  if (selectedCategoryLocked) return <Navigate to="/plus" replace />;
+  if (isSubscriber && (pointsSyncError || achievementsError)) {
+    return (
+      <Alert severity="error" role="alert">
+        {pointsSyncError ? t.pointsSyncError : t.achievementSyncError}
+      </Alert>
+    );
+  }
+
+  const isCategoryAccessible = (category, hasDemo) => canAccessEntry({
+    isSubscriber,
+    points,
+    requiredPoints: category.unlockPoints,
+    alternateAchievements: category.unlockAchievement
+      ? [category.unlockAchievement]
+      : [],
+    earnedAchievements: achievements,
+    hasDemo,
+    pointsSyncError,
+  });
+  const isGameAccessible = (game, category, categoryHasDemo) => canAccessGameEntry({
+    game,
+    category,
+    categoryHasDemo,
+    isSubscriber,
+    points,
+    earnedAchievements: achievements,
+    pointsSyncError,
+  });
+
+  const selectedCategoryLocked = Boolean(selectedCategoryData)
+    && !isCategoryAccessible(selectedCategoryData, selectedCategoryHasDemo);
+
+  if (selectedCategoryLocked) {
+    return <Navigate to={isSubscriber ? "/mi-progreso" : "/plus"} replace />;
+  }
 
   return (
     <main className="kids-home">
@@ -93,12 +147,46 @@ export default function Home() {
               {t.categoryGamesTitle}
             </Typography>
             <div className="available-games-grid">
-              {selectedGames.map((game) => {
+              {sortUnlockEntries(
+                selectedGames,
+                (game) => !isGameAccessible(
+                  game,
+                  selectedCategoryData,
+                  selectedCategoryHasDemo,
+                ),
+                (game) => Math.max(
+                  Number(selectedCategoryData.unlockPoints) || 0,
+                  Number(game.unlockPoints) || 0,
+                ),
+              ).map((game) => {
                 const GameIcon = getCatalogIcon(game.icon);
                 const coverImageUrl = getGameCoverUrl(game.id);
-                const isLocked = !subscriptionLoading
-                  && !isSubscriber
-                  && !game.freeDemoMaxLevel;
+                const categoryIsLocked = !isCategoryAccessible(
+                  selectedCategoryData,
+                  selectedCategoryHasDemo,
+                );
+                const gameIsLocked = !canAccessEntry({
+                  isSubscriber,
+                  points,
+                  requiredPoints: game.unlockPoints,
+                  alternateAchievements: game.unlockAchievement
+                    ? [game.unlockAchievement]
+                    : [],
+                  earnedAchievements: achievements,
+                  hasDemo: game.freeDemoMaxLevel > 0,
+                  pointsSyncError,
+                });
+                const isLocked = categoryIsLocked || gameIsLocked;
+                const unlockDetails = getGameUnlockDetails(
+                  game,
+                  selectedCategoryData,
+                  t,
+                  achievementTitles,
+                  isSubscriber,
+                  pointsSyncError,
+                  { categoryIsLocked, gameIsLocked },
+                );
+                const lockedLabel = unlockDetails.join(". ") || t.plusOnly;
                 const cardContent = (
                   <GameCardContent
                     Icon={GameIcon}
@@ -106,7 +194,8 @@ export default function Home() {
                     coverImageUrl={coverImageUrl}
                     comingSoonLabel={!game.route && t.gameComingSoon}
                     locked={isLocked}
-                    lockedLabel={t.plusOnly}
+                    lockedLabel={lockedLabel}
+                    unlockDetails={unlockDetails}
                   />
                 );
 
@@ -118,9 +207,11 @@ export default function Home() {
                     {game.route ? (
                       <CardActionArea
                         component={Link}
-                        to={isLocked ? "/plus" : game.route}
+                        to={isLocked
+                          ? isSubscriber ? "/mi-progreso" : "/plus"
+                          : game.route}
                         aria-label={isLocked
-                          ? `${game.title}: ${t.plusOnly}`
+                          ? `${game.title}: ${lockedLabel}`
                           : game.title}
                       >
                         {cardContent}
@@ -151,7 +242,8 @@ export default function Home() {
               <Typography className="hero-subtitle">{t.subtitle}</Typography>
               <AppButton
                 className="hero-button"
-                onClick={() => navigate(user ? "/plus" : "/iniciar-sesion")}
+                onClick={() => document.getElementById("game-categories-title")
+                  ?.scrollIntoView({ behavior: "smooth" })}
                 endIcon={<ArrowForward />}
               >
                 {t.start}
@@ -204,14 +296,30 @@ export default function Home() {
               {t.cardsTitle}
             </Typography>
             <div className="game-card-grid">
-              {categories.map((category) => {
+              {sortUnlockEntries(
+                categories,
+                (category) => !isCategoryAccessible(
+                  category,
+                  games.some((game) => (
+                    game.category_id === category.id && game.freeDemoMaxLevel > 0
+                  )),
+                ),
+                (category) => category.unlockPoints,
+              ).map((category) => {
                 const GameIcon = getCatalogIcon(category.icon);
                 const categoryHasDemo = games.some((game) => (
                   game.category_id === category.id && game.freeDemoMaxLevel > 0
                 ));
-                const isLocked = !subscriptionLoading
-                  && !isSubscriber
-                  && !categoryHasDemo;
+                const isLocked = !isCategoryAccessible(category, categoryHasDemo);
+                const unlockDetails = isLocked ? getUnlockDetails(
+                  category,
+                  t,
+                  achievementTitles,
+                  isSubscriber,
+                  pointsSyncError,
+                ) : [];
+                if (isLocked && !unlockDetails.length) unlockDetails.push(t.plusOnly);
+                const lockedLabel = unlockDetails.join(". ");
                 return (
                   <Card
                     className={`game-category-card game-card-${category.color}${isLocked ? " is-locked" : ""}`}
@@ -219,9 +327,11 @@ export default function Home() {
                   >
                     <CardActionArea
                       component={Link}
-                      to={isLocked ? "/plus" : `/?category=${category.id}`}
+                      to={isLocked
+                        ? isSubscriber ? "/mi-progreso" : "/plus"
+                        : `/?category=${category.id}`}
                       aria-label={isLocked
-                        ? `${category.title}: ${t.plusOnly}`
+                        ? `${category.title}: ${lockedLabel}`
                         : category.title}
                     >
                       <Box className="game-card-art" aria-hidden="true">
@@ -240,17 +350,26 @@ export default function Home() {
                               onError={(event) => event.currentTarget.remove()}
                             />
                           )}
-                          {isLocked && (
-                            <span className="game-access-lock">
-                              <Lock aria-hidden="true" />
-                            </span>
-                          )}
+                        {isLocked && (
+                          <span className="game-access-lock">
+                            <Lock aria-hidden="true" />
+                          </span>
+                        )}
                       </Box>
                       <Box className="game-card-caption">
                         <Typography component="h3">{category.title}</Typography>
                         <Typography component="p">
                           {category.description}
                         </Typography>
+                        {unlockDetails.map((detail, index) => (
+                          <Typography
+                            component="span"
+                            className={`game-locked-label${isLocked ? "" : " game-unlock-requirement"}`}
+                            key={`${category.id}-unlock-${index}`}
+                          >
+                            {detail}
+                          </Typography>
+                        ))}
                       </Box>
                     </CardActionArea>
                   </Card>
@@ -319,6 +438,7 @@ function GameCardContent({
   comingSoonLabel,
   locked,
   lockedLabel,
+  unlockDetails,
 }) {
   const [coverImageFailed, setCoverImageFailed] = React.useState(false);
 
@@ -356,7 +476,16 @@ function GameCardContent({
             {comingSoonLabel}
           </Typography>
         )}
-        {locked && (
+        {unlockDetails.map((detail) => (
+          <Typography
+            component="span"
+            className="game-locked-label"
+            key={detail}
+          >
+            {detail}
+          </Typography>
+        ))}
+        {locked && !unlockDetails.length && (
           <Typography component="span" className="game-locked-label">
             {lockedLabel}
           </Typography>
@@ -364,4 +493,47 @@ function GameCardContent({
       </Box>
     </>
   );
+}
+
+function getUnlockDetails(entry, t, achievementTitles, isSubscriber, pointsSyncError) {
+  if (isSubscriber && pointsSyncError) return [t.pointsSyncError];
+  const text = getUnlockRequirementText({
+    points: entry.unlockPoints,
+    achievement: entry.unlockAchievement,
+    isSubscriber,
+  }, t, achievementTitles);
+  return text ? [text] : [];
+}
+
+function getGameUnlockDetails(
+  game,
+  category,
+  t,
+  achievementTitles,
+  isSubscriber,
+  pointsSyncError,
+  { categoryIsLocked, gameIsLocked },
+) {
+  if (isSubscriber && pointsSyncError) return [t.pointsSyncError];
+
+  const categoryRule = categoryIsLocked ? getUnlockRequirementText({
+    points: category.unlockPoints,
+    achievement: category.unlockAchievement,
+    isSubscriber,
+  }, t, achievementTitles) : "";
+  const gameRule = gameIsLocked ? getUnlockRequirementText({
+    points: game.unlockPoints,
+    achievement: game.unlockAchievement,
+    isSubscriber,
+  }, t, achievementTitles) : "";
+  if (categoryRule && gameRule
+    && category.unlockPoints === game.unlockPoints
+    && category.unlockAchievement === game.unlockAchievement) {
+    return [t.categoryUnlockRule?.replace("{rule}", categoryRule) || categoryRule];
+  }
+
+  return [
+    categoryRule && t.categoryUnlockRule?.replace("{rule}", categoryRule),
+    gameRule && t.gameUnlockRule?.replace("{rule}", gameRule),
+  ].filter(Boolean);
 }

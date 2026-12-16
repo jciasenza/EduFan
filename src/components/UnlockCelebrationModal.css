@@ -1,0 +1,259 @@
+.unlock-celebration-dialog .MuiDialog-paper {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 36px;
+  color: #292957;
+  background: linear-gradient(145deg, #fff5c8 0%, #fff0f8 52%, #e8faff 100%);
+  box-shadow:
+    0 0 0 5px #ffd45c,
+    0 22px 55px rgba(27, 35, 91, 0.38);
+}
+
+.unlock-celebration-title.MuiDialogTitle-root,
+.unlock-celebration-dialog .MuiDialogContent-root,
+.unlock-celebration-dialog .MuiDialogActions-root {
+  position: relative;
+  z-index: 2;
+}
+
+.unlock-celebration-title.MuiDialogTitle-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 28px 14px;
+  color: #5146bd;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.unlock-celebration-icon {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #ffae45, #ff6d9e);
+  box-shadow: 0 6px 0 #e4568c;
+  animation: unlock-celebration-bounce 700ms ease-in-out infinite alternate;
+}
+
+.unlock-celebration-icon svg {
+  font-size: 40px;
+}
+
+.unlock-celebration-dialog .MuiDialogContent-root {
+  padding: 12px 28px 18px;
+  border-top: 0;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.unlock-celebration-description.MuiTypography-root {
+  max-width: 440px;
+  margin: 0 auto 18px;
+  color: #51456f;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.unlock-celebration-section {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+}
+
+.unlock-celebration-section--categories {
+  border-color: #75d8ae;
+  background: #dff8e9;
+}
+
+.unlock-celebration-section--games {
+  border-color: #70c7ed;
+  background: #e0f4ff;
+}
+
+.unlock-celebration-section--achievements {
+  border-color: #f08bb8;
+  background: #ffe4f1;
+}
+
+.unlock-celebration-section h3.MuiTypography-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #5146bd;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  text-align: center;
+}
+
+.unlock-celebration-section--categories h3.MuiTypography-root {
+  color: #18764f;
+}
+
+.unlock-celebration-section--games h3.MuiTypography-root {
+  color: #21648b;
+}
+
+.unlock-celebration-section--achievements h3.MuiTypography-root {
+  color: #a82f6c;
+}
+
+.unlock-celebration-section h3 svg {
+  color: #ef9b00;
+}
+
+.unlock-celebration-section--achievements h3 svg {
+  color: #dc4389;
+}
+
+.unlock-celebration-section ul {
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  list-style: none;
+}
+
+.unlock-celebration-section li {
+  position: relative;
+  padding: 4px 12px 4px 30px;
+  border-radius: 16px;
+  color: #34345e;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.unlock-celebration-section li::before {
+  position: absolute;
+  left: 10px;
+  color: #ef9b00;
+  content: "★";
+}
+
+.unlock-celebration-dialog .MuiDialogActions-root {
+  justify-content: center;
+  padding: 10px 24px 24px;
+}
+
+.unlock-celebration-dialog .MuiDialogActions-root .MuiButton-root {
+  min-height: 50px;
+  padding: 9px 26px;
+  border: 3px solid #fff;
+  border-radius: 28px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8e47, #f25491);
+  box-shadow: 0 5px 0 #c93c75;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.unlock-celebration-dialog .MuiDialogActions-root .MuiButton-root:hover {
+  background: linear-gradient(135deg, #ff9f61, #f66ba1);
+  box-shadow: 0 7px 0 #c93c75;
+  transform: translateY(-2px);
+}
+
+.unlock-celebration-confetti {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.unlock-celebration-confetti span {
+  position: absolute;
+  top: -18px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: hsl(calc(var(--i) * 47), 90%, 58%);
+  opacity: 0;
+  animation: unlock-confetti-fall 3.2s ease-out 1;
+  animation-delay: calc(var(--i) * 0.045s);
+}
+
+.unlock-celebration-confetti span:nth-child(3n) {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.unlock-celebration-confetti span:nth-child(4n) {
+  width: 7px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+@keyframes unlock-celebration-bounce {
+  from {
+    transform: rotate(-8deg) scale(0.96);
+  }
+  to {
+    transform: rotate(8deg) scale(1.04);
+  }
+}
+
+@keyframes unlock-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(420px) rotate(720deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .unlock-celebration-title.MuiDialogTitle-root {
+    padding: 24px 18px 12px;
+  }
+
+  .unlock-celebration-dialog .MuiDialogContent-root {
+    padding: 10px 16px 16px;
+  }
+
+  .unlock-celebration-section {
+    padding: 12px 10px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unlock-celebration-icon {
+    animation: none;
+  }
+
+  .unlock-celebration-confetti span {
+    animation: none;
+    display: none;
+  }
+
+  .unlock-celebration-dialog .MuiDialogActions-root .MuiButton-root {
+    transition: none;
+  }
+}

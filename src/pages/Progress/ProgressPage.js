@@ -11,10 +11,11 @@ import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 import AppButton from "../../components/ui/AppButton";
 import Loading from "../../components/ui/Loading";
+import { canAccessGameEntry } from "../../config/gameAccess";
 import "./ProgressPage.css";
 
 export default function ProgressPage() {
-  const { user } = useAuth();
+  const { user, isSubscriber } = useAuth();
   const { language, translations } = useLanguage();
   const t = translations.progressPage || {};
   const [summary, setSummary] = useState(null);
@@ -48,10 +49,12 @@ export default function ProgressPage() {
             .select("game_id, volume, highest_completed_level"),
           supabase
             .from("games")
-            .select("id, category_id, title_es, title_en"),
+            .select("id, category_id, title_es, title_en, unlock_points, unlock_achievement, free_demo_max_level, sort_order")
+            .eq("is_published", true),
           supabase
             .from("game_categories")
-            .select("id, title_es, title_en"),
+            .select("id, title_es, title_en, unlock_points, unlock_achievement, sort_order")
+            .eq("is_published", true),
           supabase
             .from("game_content")
             .select("game_id, volume, level")
@@ -81,9 +84,11 @@ export default function ProgressPage() {
           const maxLevel = maxLevels.get(key);
           return maxLevel > 0 && row.highest_completed_level >= maxLevel;
         });
-        const gameById = new Map((gamesResult.data || []).map((game) => [game.id, game]));
+        const catalogGames = gamesResult.data || [];
+        const gameById = new Map(catalogGames.map((game) => [game.id, game]));
+        const categories = categoriesResult.data || [];
         const categoryById = new Map(
-          (categoriesResult.data || []).map((category) => [category.id, category]),
+          categories.map((category) => [category.id, category]),
         );
         const exploredCategoryIds = new Set(
           startedRows
@@ -114,13 +119,72 @@ export default function ProgressPage() {
           .filter(Boolean)
           .sort((left, right) => left.title.localeCompare(right.title));
 
+        const totalPoints = Number(profileResult.data.total_points) || 0;
+        const summaryData = {
+          points: totalPoints,
+          startedGames: new Set(startedRows.map((row) => row.game_id)).size,
+          completedGames: new Set(completedRows.map((row) => row.game_id)).size,
+          completedLevels: progressRows.reduce(
+            (total, row) => total + row.highest_completed_level,
+            0,
+          ),
+          exploredCategories: localizedCategoryNames,
+          gameProgress,
+        };
+        const earnedAchievementIds = getEarnedAchievementIds(summaryData);
+        const unlockedCategories = categories
+          .filter((category) => (
+            totalPoints >= (Number(category.unlock_points) || 0)
+            || (
+              category.unlock_achievement
+              && earnedAchievementIds.includes(category.unlock_achievement)
+            )
+          ))
+          .sort((left, right) => (
+            (Number(left.unlock_points) || 0) - (Number(right.unlock_points) || 0)
+            || (Number(left.sort_order) || 0) - (Number(right.sort_order) || 0)
+          ))
+          .map((category) => category[language === "es" ? "title_es" : "title_en"])
+          .filter(Boolean);
+        const demoCategoryIds = new Set(
+          catalogGames
+            .filter((game) => Number(game.free_demo_max_level) > 0)
+            .map((game) => game.category_id),
+        );
+        const unlockedGames = catalogGames
+          .filter((game) => canAccessGameEntry({
+            game: {
+              unlockPoints: Number(game.unlock_points) || 0,
+              unlockAchievement: game.unlock_achievement || null,
+              freeDemoMaxLevel: Number(game.free_demo_max_level) || 0,
+            },
+            category: categoryById.get(game.category_id)
+              ? {
+                unlockPoints: Number(categoryById.get(game.category_id).unlock_points) || 0,
+                unlockAchievement: categoryById.get(game.category_id).unlock_achievement || null,
+              }
+              : null,
+            categoryHasDemo: demoCategoryIds.has(game.category_id),
+            isSubscriber,
+            points: totalPoints,
+            earnedAchievements: earnedAchievementIds,
+          }))
+          .sort((left, right) => (
+            (Number(left.unlock_points) || 0) - (Number(right.unlock_points) || 0)
+            || (Number(left.sort_order) || 0) - (Number(right.sort_order) || 0)
+          ))
+          .map((game) => ({
+            id: game.id,
+            title: game[language === "es" ? "title_es" : "title_en"],
+          }))
+          .filter((game) => game.title);
+
         if (active) {
           setSummary({
-            points: Number(profileResult.data.total_points) || 0,
-            startedGames: new Set(startedRows.map((row) => row.game_id)).size,
-            completedGames: new Set(completedRows.map((row) => row.game_id)).size,
-            exploredCategories: localizedCategoryNames,
-            gameProgress,
+            ...summaryData,
+            earnedAchievementIds,
+            unlockedCategories,
+            unlockedGames,
           });
         }
       } catch (loadError) {
@@ -133,7 +197,7 @@ export default function ProgressPage() {
 
     loadSummary();
     return () => { active = false; };
-  }, [language, retryCount, t.loadError, user]);
+  }, [isSubscriber, language, retryCount, t.loadError, user]);
 
   if (loading) return <Loading message={t.loading} />;
 
@@ -160,37 +224,56 @@ export default function ProgressPage() {
     );
   }
 
-  const metrics = [
-    { key: "points", value: summary.points },
-    { key: "startedGames", value: summary.startedGames },
-    { key: "completedGames", value: summary.completedGames },
-    { key: "categories", value: summary.exploredCategories.length },
-  ];
   const achievements = [
     {
       key: "firstGame",
-      unlocked: summary.startedGames >= 1,
+      unlocked: summary.earnedAchievementIds.includes("first_level"),
       progress: Math.min(summary.startedGames, 1),
       target: 1,
     },
     {
       key: "categoryExplorer",
-      unlocked: summary.exploredCategories.length >= 3,
+      unlocked: summary.earnedAchievementIds.includes("three_categories"),
       progress: Math.min(summary.exploredCategories.length, 3),
       target: 3,
     },
     {
       key: "pointCollector",
-      unlocked: summary.points >= 25,
+      unlocked: summary.earnedAchievementIds.includes("25_points"),
       progress: Math.min(summary.points, 25),
       target: 25,
     },
     {
       key: "gameCollector",
-      unlocked: summary.startedGames >= 5,
+      unlocked: summary.earnedAchievementIds.includes("five_games"),
       progress: Math.min(summary.startedGames, 5),
       target: 5,
     },
+    {
+      key: "levelCollector",
+      unlocked: summary.earnedAchievementIds.includes("ten_levels"),
+      progress: Math.min(summary.completedLevels, 10),
+      target: 10,
+    },
+    {
+      key: "hundredPoints",
+      unlocked: summary.earnedAchievementIds.includes("100_points"),
+      progress: Math.min(summary.points, 100),
+      target: 100,
+    },
+  ];
+  const sortedAchievements = [...achievements].sort(
+    (left, right) => Number(right.unlocked) - Number(left.unlocked),
+  );
+  const metrics = [
+    { key: "points", value: summary.points },
+    { key: "startedGames", value: summary.startedGames },
+    { key: "completedGames", value: summary.completedGames },
+    { key: "completedLevels", value: summary.completedLevels },
+    { key: "categories", value: summary.exploredCategories.length },
+    { key: "unlockedCategories", value: summary.unlockedCategories.length },
+    { key: "unlockedGames", value: summary.unlockedGames.length },
+    { key: "earnedAchievements", value: summary.earnedAchievementIds.length },
   ];
 
   return (
@@ -209,10 +292,46 @@ export default function ProgressPage() {
         ))}
       </section>
 
+      <section
+        className="progress-categories progress-unlocked-categories"
+        aria-labelledby="unlocked-categories-title"
+      >
+        <Typography component="h2" id="unlocked-categories-title">
+          {t.unlockedCategoriesTitle}
+        </Typography>
+        {summary.unlockedCategories.length ? (
+          <ul>
+            {summary.unlockedCategories.map((category) => (
+              <li key={category}>{category}</li>
+            ))}
+          </ul>
+        ) : (
+          <Typography>{t.noUnlockedCategories}</Typography>
+        )}
+      </section>
+
+      <section
+        className="progress-categories progress-unlocked-games"
+        aria-labelledby="unlocked-games-title"
+      >
+        <Typography component="h2" id="unlocked-games-title">
+          {t.unlockedGamesTitle}
+        </Typography>
+        {summary.unlockedGames.length ? (
+          <ul>
+            {summary.unlockedGames.map((game) => (
+              <li key={game.id}>{game.title}</li>
+            ))}
+          </ul>
+        ) : (
+          <Typography>{t.noUnlockedGames}</Typography>
+        )}
+      </section>
+
       <section className="progress-achievements" aria-labelledby="achievement-title">
         <Typography component="h2" id="achievement-title">{t.achievementsTitle}</Typography>
         <div className="progress-achievement-grid">
-          {achievements.map(({ key, unlocked, progress, target }) => (
+          {sortedAchievements.map(({ key, unlocked, progress, target }) => (
             <Card
               className={`progress-achievement${unlocked ? " is-unlocked" : ""}`}
               component="article"
@@ -278,4 +397,15 @@ export default function ProgressPage() {
       </section>
     </main>
   );
+}
+
+function getEarnedAchievementIds(summary) {
+  const achievements = [];
+  if (summary.startedGames >= 1) achievements.push("first_level");
+  if (summary.exploredCategories.length >= 3) achievements.push("three_categories");
+  if (summary.points >= 25) achievements.push("25_points");
+  if (summary.startedGames >= 5) achievements.push("five_games");
+  if (summary.completedLevels >= 10) achievements.push("ten_levels");
+  if (summary.points >= 100) achievements.push("100_points");
+  return achievements;
 }

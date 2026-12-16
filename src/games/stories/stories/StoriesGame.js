@@ -8,6 +8,7 @@ import GameToolbar from "../../../components/games/GameToolbar";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import supabase from "../../../lib/supabaseClient";
+import { notifyGameProgressSaved } from "../../gameLevelUtils";
 import "./StoriesGame.css";
 import Loading from "../../../components/ui/Loading";
 
@@ -292,6 +293,7 @@ export default function StoriesGame() {
         if (!Number.isSafeInteger(completed) || completed < level) {
           throw new Error("The stories progress response is invalid.");
         }
+        notifyGameProgressSaved();
       } else {
         localStorage.setItem("game-progress:stories:1", String(level));
       }

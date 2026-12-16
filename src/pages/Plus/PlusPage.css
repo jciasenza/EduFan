@@ -3,12 +3,6 @@
   padding-bottom: 48px;
 }
 
-.plus-subscription-status.MuiAlert-root {
-  width: min(1120px, calc(100% - 48px));
-  margin: 20px auto 0;
-  border-radius: 16px;
-}
-
 .plus-progress-link {
   display: flex;
   justify-content: center;
@@ -172,6 +166,22 @@
   color: var(--muted);
   font-size: 17px;
   text-align: center;
+}
+
+.plus-progression-note {
+  width: min(790px, 100%);
+  margin: 0 auto;
+  padding: 14px 18px;
+  border: 1px solid rgba(67, 185, 174, 0.3);
+  border-radius: 16px;
+  color: var(--text);
+  background: rgba(67, 185, 174, 0.09);
+  text-align: center;
+}
+
+.plus-progression-note p + p {
+  margin-top: 6px;
+  color: var(--muted);
 }
 
 .plus-benefits-grid {

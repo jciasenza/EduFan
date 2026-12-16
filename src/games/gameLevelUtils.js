@@ -113,9 +113,16 @@ export async function saveGameLevel({ gameId, language, user, level }) {
     if (!Number.isSafeInteger(completedLevel) || completedLevel < level) {
       throw new Error(`The ${gameId} progress response is invalid.`);
     }
+    notifyGameProgressSaved();
     return completedLevel;
   }
 
   localStorage.setItem(`game-progress:${gameId}:1`, String(level));
   return level;
+}
+
+export function notifyGameProgressSaved() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("edufan:game-progress-saved"));
+  }
 }

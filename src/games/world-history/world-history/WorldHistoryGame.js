@@ -13,6 +13,7 @@ import GameToolbar from "../../../components/games/GameToolbar";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import supabase from "../../../lib/supabaseClient";
+import { notifyGameProgressSaved } from "../../gameLevelUtils";
 import "./WorldHistoryGame.css";
 import Loading from "../../../components/ui/Loading";
 
@@ -228,6 +229,7 @@ export default function WorldHistoryGame() {
         if (!Number.isSafeInteger(completed) || completed < level) {
           throw new Error("The world history progress response is invalid.");
         }
+        notifyGameProgressSaved();
       } else {
         localStorage.setItem("game-progress:world-history:1", String(level));
       }

@@ -8,6 +8,7 @@ import GameToolbar from "../../../components/games/GameToolbar";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import supabase from "../../../lib/supabaseClient";
+import { notifyGameProgressSaved } from "../../gameLevelUtils";
 import "./RiddlesGame.css";
 import Loading from "../../../components/ui/Loading";
 
@@ -321,6 +322,7 @@ export default function RiddlesGame() {
         if (!Number.isSafeInteger(completed) || completed < level) {
           throw new Error("The game progress response is invalid.");
         }
+        notifyGameProgressSaved();
       } else {
         localStorage.setItem("game-progress:riddles:1", String(level));
       }

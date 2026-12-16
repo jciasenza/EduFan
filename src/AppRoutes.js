@@ -1,12 +1,16 @@
 import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import "./App.css";
 import Footer from "./components/Footer";
 import GameAccessRoute from "./components/access/GameAccessRoute";
 import Header from "./components/Header";
+import UnlockCelebrationModal from "./components/UnlockCelebrationModal";
 import Home from "./pages/Home/Home";
 import Loading from "./components/ui/Loading";
+import { useAuth } from "./context/AuthContext";
+import { useLanguage } from "./context/LanguageContext";
 
 const WordCounter = lazy(
   () => import("./games/words/word-counter/WordCounter"),
@@ -58,6 +62,8 @@ const SpanishGame = lazy(
 );
 const PlayGame = lazy(() => import("./games/memory/memory/PlayGame"));
 const PlusPage = lazy(() => import("./pages/Plus/PlusPage"));
+const MyPlanPage = lazy(() => import("./pages/MyPlan/MyPlanPage"));
+const AdminPage = lazy(() => import("./pages/Admin/AdminPage"));
 const ProgressPage = lazy(() => import("./pages/Progress/ProgressPage"));
 const LoginPage = lazy(() => import("./pages/Login/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/Register/RegisterPage"));
@@ -80,11 +86,32 @@ function lazyPage(Component) {
   );
 }
 
+function AdminRoute() {
+  const { loading, user, isAdmin, adminRoleLoading, adminRoleError } = useAuth();
+  const { translations } = useLanguage();
+  const t = translations.adminPage || {};
+
+  if (loading || adminRoleLoading) {
+    return <Loading message={t.loading} />;
+  }
+  if (!user || !isAdmin) {
+    return (
+      <main className="route-message">
+        <Alert severity={adminRoleError ? "error" : "warning"} role="alert">
+          {adminRoleError ? t.roleError : t.accessDenied}
+        </Alert>
+      </main>
+    );
+  }
+  return lazyPage(AdminPage);
+}
+
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <div className="app-shell">
         <Header />
+        <UnlockCelebrationModal />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route
@@ -193,6 +220,8 @@ export default function AppRoutes() {
             }
           />
           <Route path="/plus" element={lazyPage(PlusPage)} />
+          <Route path="/mi-plan" element={lazyPage(MyPlanPage)} />
+          <Route path="/admin" element={<AdminRoute />} />
           <Route path="/iniciar-sesion" element={lazyPage(LoginPage)} />
           <Route path="/registrarse" element={lazyPage(RegisterPage)} />
           <Route

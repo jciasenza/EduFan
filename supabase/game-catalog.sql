@@ -8,6 +8,8 @@ create table if not exists public.game_categories (
   color text not null default 'purple',
   sort_order integer not null default 0,
   is_published boolean not null default true,
+  unlock_points integer not null default 0 check (unlock_points >= 0),
+  unlock_achievement text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -24,6 +26,7 @@ create table if not exists public.games (
   route text,
   sort_order integer not null default 0,
   is_published boolean not null default true,
+  unlock_achievement text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -31,6 +34,20 @@ create table if not exists public.games (
 alter table public.games
   add column if not exists free_demo_max_level integer not null default 0
   check (free_demo_max_level >= 0);
+
+alter table public.game_categories
+  add column if not exists unlock_points integer not null default 0
+  check (unlock_points >= 0);
+
+alter table public.games
+  add column if not exists unlock_points integer not null default 0
+  check (unlock_points >= 0);
+
+alter table public.game_categories
+  add column if not exists unlock_achievement text;
+
+alter table public.games
+  add column if not exists unlock_achievement text;
 
 alter table public.game_categories enable row level security;
 alter table public.games enable row level security;
@@ -87,6 +104,36 @@ set title_es = excluded.title_es,
     is_published = true,
     updated_at = now();
 
+update public.game_categories
+  set unlock_points = case id
+    when 'math' then 0
+    when 'words' then 0
+    when 'stories' then 10
+    when 'riddles' then 20
+    when 'tongue-twisters' then 30
+    when 'memory' then 40
+    when 'shapes-colors' then 50
+    when 'resources' then 60
+    when 'english' then 70
+    when 'science' then 80
+    when 'world-history' then 90
+    when 'art-music' then 100
+    else unlock_points
+  end,
+  updated_at = now();
+
+update public.game_categories
+  set unlock_achievement = case id
+    when 'stories' then 'first_level'
+    when 'riddles' then 'three_categories'
+    when 'english' then 'five_games'
+    when 'science' then '25_points'
+    when 'world-history' then 'ten_levels'
+    when 'art-music' then '100_points'
+    else null
+  end,
+  updated_at = now();
+
 update public.games
   set category_id = 'art-music',
       updated_at = now()
@@ -129,3 +176,43 @@ set category_id = excluded.category_id,
     sort_order = excluded.sort_order,
     is_published = true,
     updated_at = now();
+
+update public.games
+  set unlock_points = case id
+    when 'math-addition' then 0
+    when 'number-series' then 10
+    when 'math-multiplication-division' then 30
+    when 'first-words' then 0
+    when 'scrambled-words' then 20
+    when 'word-counter' then 40
+    when 'stories' then 10
+    when 'interactive-stories' then 30
+    when 'riddles' then 20
+    when 'tongue-twisters' then 30
+    when 'memory' then 40
+    when 'shapes-colors' then 50
+    when 'puzzles' then 60
+    when 'jigsaw-puzzles' then 70
+    when 'picture-puzzles' then 80
+    when 'shadow-puzzles' then 90
+    when 'english' then 70
+    when 'spanish' then 80
+    when 'science' then 80
+    when 'world-history' then 90
+    when 'songs' then 100
+    when 'art-music-quiz' then 110
+    else unlock_points
+  end,
+  updated_at = now();
+
+update public.games
+  set unlock_achievement = case id
+    when 'stories' then 'first_level'
+    when 'riddles' then 'three_categories'
+    when 'english' then 'five_games'
+    when 'science' then '25_points'
+    when 'world-history' then 'ten_levels'
+    when 'songs' then '100_points'
+    else null
+  end,
+  updated_at = now();

@@ -1,39 +1,45 @@
 import { freeDemoLevelLimits } from "../config/gameAccess";
 
 export const fallbackCategories = [
-  { id: "art-music", key: "artMusic", icon: "Palette", color: "coral" },
-  { id: "stories", key: "stories", icon: "MenuBook", color: "orange" },
-  { id: "riddles", key: "riddles", icon: "QuestionAnswer", color: "purple" },
+  { id: "art-music", key: "artMusic", icon: "Palette", color: "coral", unlock_points: 100, unlock_achievement: "100_points" },
+  { id: "stories", key: "stories", icon: "MenuBook", color: "orange", unlock_points: 10, unlock_achievement: "first_level" },
+  { id: "riddles", key: "riddles", icon: "QuestionAnswer", color: "purple", unlock_points: 20, unlock_achievement: "three_categories" },
   {
     id: "tongue-twisters",
     key: "tongueTwisters",
     icon: "TextFields",
     color: "blue",
+    unlock_points: 30,
   },
-  { id: "memory", key: "memory", icon: "SportsEsports", color: "pink" },
+  { id: "memory", key: "memory", icon: "SportsEsports", color: "pink", unlock_points: 40 },
   {
     id: "shapes-colors",
     key: "shapesColors",
     icon: "Palette",
     color: "orange",
+    unlock_points: 50,
   },
-  { id: "resources", key: "resources", icon: "Extension", color: "teal" },
-  { id: "english", key: "english", icon: "Translate", color: "purple" },
-  { id: "science", key: "science", icon: "Science", color: "green" },
+  { id: "resources", key: "resources", icon: "Extension", color: "teal", unlock_points: 60 },
+  { id: "english", key: "english", icon: "Translate", color: "purple", unlock_points: 70, unlock_achievement: "five_games" },
+  { id: "science", key: "science", icon: "Science", color: "green", unlock_points: 80, unlock_achievement: "25_points" },
   {
     id: "world-history",
     key: "worldHistory",
     icon: "HistoryEdu",
     color: "purple",
+    unlock_points: 90,
+    unlock_achievement: "ten_levels",
   },
-  { id: "math", key: "math", icon: "Calculate", color: "blue" },
-  { id: "words", key: "words", icon: "TextFields", color: "pink" },
+  { id: "math", key: "math", icon: "Calculate", color: "blue", unlock_points: 0 },
+  { id: "words", key: "words", icon: "TextFields", color: "pink", unlock_points: 0 },
 ];
 
 export const fallbackGames = [
   {
     id: "songs",
     category_id: "art-music",
+    unlock_points: 100,
+    unlock_achievement: "100_points",
     key: "songs",
     icon: "MusicNote",
     color: "orange",
@@ -42,6 +48,7 @@ export const fallbackGames = [
   {
     id: "art-music-quiz",
     category_id: "art-music",
+    unlock_points: 110,
     key: "artMusicQuiz",
     icon: "AutoAwesome",
     color: "pink",
@@ -50,8 +57,8 @@ export const fallbackGames = [
   {
     id: "stories",
     category_id: "stories",
-    free_demo_max_level: freeDemoLevelLimits.stories,
-    freeDemoMaxLevel: freeDemoLevelLimits.stories,
+    unlock_points: 10,
+    unlock_achievement: "first_level",
     key: "stories",
     icon: "AutoStories",
     color: "pink",
@@ -60,6 +67,7 @@ export const fallbackGames = [
   {
     id: "interactive-stories",
     category_id: "stories",
+    unlock_points: 30,
     key: "interactiveStories",
     icon: "AutoStories",
     color: "purple",
@@ -68,8 +76,8 @@ export const fallbackGames = [
   {
     id: "riddles",
     category_id: "riddles",
-    free_demo_max_level: freeDemoLevelLimits.riddles,
-    freeDemoMaxLevel: freeDemoLevelLimits.riddles,
+    unlock_points: 20,
+    unlock_achievement: "three_categories",
     key: "riddles",
     icon: "QuestionAnswer",
     color: "purple",
@@ -78,6 +86,7 @@ export const fallbackGames = [
   {
     id: "tongue-twisters",
     category_id: "tongue-twisters",
+    unlock_points: 30,
     key: "tongueTwisters",
     icon: "TextFields",
     color: "blue",
@@ -86,6 +95,7 @@ export const fallbackGames = [
   {
     id: "memory",
     category_id: "memory",
+    unlock_points: 40,
     key: "memory",
     icon: "SportsEsports",
     color: "teal",
@@ -94,6 +104,7 @@ export const fallbackGames = [
   {
     id: "shapes-colors",
     category_id: "shapes-colors",
+    unlock_points: 50,
     key: "shapesColors",
     icon: "Palette",
     color: "coral",
@@ -102,6 +113,7 @@ export const fallbackGames = [
   {
     id: "puzzles",
     category_id: "resources",
+    unlock_points: 60,
     key: "puzzles",
     icon: "Extension",
     color: "purple",
@@ -110,6 +122,7 @@ export const fallbackGames = [
   {
     id: "jigsaw-puzzles",
     category_id: "resources",
+    unlock_points: 70,
     key: "jigsawPuzzles",
     icon: "Extension",
     color: "orange",
@@ -118,6 +131,7 @@ export const fallbackGames = [
   {
     id: "picture-puzzles",
     category_id: "resources",
+    unlock_points: 80,
     key: "picturePuzzles",
     icon: "Image",
     color: "pink",
@@ -126,6 +140,7 @@ export const fallbackGames = [
   {
     id: "shadow-puzzles",
     category_id: "resources",
+    unlock_points: 90,
     key: "shadowPuzzles",
     icon: "Lightbulb",
     color: "purple",
@@ -134,6 +149,8 @@ export const fallbackGames = [
   {
     id: "english",
     category_id: "english",
+    unlock_points: 70,
+    unlock_achievement: "five_games",
     key: "english",
     icon: "Translate",
     color: "coral",
@@ -142,6 +159,7 @@ export const fallbackGames = [
   {
     id: "spanish",
     category_id: "english",
+    unlock_points: 80,
     key: "spanish",
     icon: "Translate",
     color: "coral",
@@ -150,6 +168,8 @@ export const fallbackGames = [
   {
     id: "science",
     category_id: "science",
+    unlock_points: 80,
+    unlock_achievement: "25_points",
     key: "science",
     icon: "Science",
     color: "yellow",
@@ -158,6 +178,8 @@ export const fallbackGames = [
   {
     id: "world-history",
     category_id: "world-history",
+    unlock_points: 90,
+    unlock_achievement: "ten_levels",
     key: "worldHistory",
     icon: "HistoryEdu",
     color: "purple",
@@ -166,6 +188,7 @@ export const fallbackGames = [
   {
     id: "math-addition",
     category_id: "math",
+    unlock_points: 0,
     free_demo_max_level: freeDemoLevelLimits["math-addition"],
     freeDemoMaxLevel: freeDemoLevelLimits["math-addition"],
     key: "addition",
@@ -176,6 +199,7 @@ export const fallbackGames = [
   {
     id: "number-series",
     category_id: "math",
+    unlock_points: 10,
     key: "numberSeries",
     icon: "AutoStories",
     color: "green",
@@ -184,6 +208,7 @@ export const fallbackGames = [
   {
     id: "math-multiplication-division",
     category_id: "math",
+    unlock_points: 30,
     key: "multiplicationDivision",
     icon: "Calculate",
     color: "coral",
@@ -192,6 +217,7 @@ export const fallbackGames = [
   {
     id: "word-counter",
     category_id: "words",
+    unlock_points: 40,
     key: "words",
     icon: "Abc",
     color: "blue",
@@ -200,6 +226,7 @@ export const fallbackGames = [
   {
     id: "scrambled-words",
     category_id: "words",
+    unlock_points: 20,
     key: "scrambledWords",
     icon: "TextFields",
     color: "blue",
@@ -208,6 +235,7 @@ export const fallbackGames = [
   {
     id: "first-words",
     category_id: "words",
+    unlock_points: 0,
     free_demo_max_level: freeDemoLevelLimits["first-words"],
     freeDemoMaxLevel: freeDemoLevelLimits["first-words"],
     key: "firstWords",
@@ -222,6 +250,8 @@ export function getFallbackCategories(translations) {
   const descriptions = translations.home?.categoryDescriptions || {};
   return fallbackCategories.map((category, sort_order) => ({
     ...category,
+    unlockPoints: Number(category.unlock_points) || 0,
+    unlockAchievement: category.unlock_achievement || null,
     title: categoryLabels[category.key] || category.id,
     description: descriptions[category.key] || "",
     sort_order,
@@ -232,6 +262,8 @@ export function getFallbackGames(translations) {
   const gameLabels = translations.home?.games || {};
   return fallbackGames.map((game, sort_order) => ({
     ...game,
+    unlockPoints: Number(game.unlock_points) || 0,
+    unlockAchievement: game.unlock_achievement || null,
     title: gameLabels[game.key]?.title || game.id,
     description: gameLabels[game.key]?.description || "",
     sort_order,

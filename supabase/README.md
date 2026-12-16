@@ -2,12 +2,12 @@
 
 1. Crea un proyecto en Supabase.
 2. En **SQL Editor**, ejecuta el contenido de [`schema.sql`](./schema.sql).
-3. En **SQL Editor**, ejecuta [`game-catalog.sql`](./game-catalog.sql) para crear el catálogo bilingüe de categorías y juegos.
+3. En **SQL Editor**, ejecuta [`game-catalog.sql`](./game-catalog.sql) para crear el catálogo bilingüe de categorías y juegos, sus metas de puntos y sus logros alternativos.
 4. En **SQL Editor**, ejecuta [`game-storage.sql`](./game-storage.sql) para crear el bucket público de lectura `edufan-game-assets`.
 5. En **Storage → edufan-game-assets**, crea una carpeta `puzzles` y sube los tres archivos SVG de [`public/images/puzzles`](../public/images/puzzles): `meadow.svg`, `ocean.svg` y `space.svg`. Las rutas resultantes deben ser `puzzles/meadow.svg`, `puzzles/ocean.svg` y `puzzles/space.svg`. Para Aventuras interactivas, sube las portadas `01-misterio-castillo.png`, `02-bosque-encantado.png`, `03-tesoro-piratas.png`, `04-dragon-perdido.png` y `05-isla-dinosaurios.png` a `stories/adventures/covers/`. Las escenas van en `stories/adventures/scenes/<cuento>/`, con archivos `01_llegada.png`, `02_descubrimiento.png`, `03_encuentro.png`, `04_desafio.png` y `05_final.png`; los nombres de carpeta son `misterio-castillo`, `bosque-encantado`, `tesoro-piratas`, `dragon-perdido` e `isla-dinosaurios`. Para la tarjeta de Misión: primeras palabras, sube `first-words.png` a `games/covers/`.
 6. En **SQL Editor**, ejecuta [`game-content/schema.sql`](./game-content/schema.sql) para crear el banco de contenido.
 7. En **SQL Editor**, ejecuta [`game-progress.sql`](./game-progress.sql) para crear el guardado de progreso por cuenta.
-8. En **SQL Editor**, ejecuta [`subscription-access.sql`](./subscription-access.sql). Esto crea el estado de suscripción manual para pruebas y protege el acceso a contenido, puntos y progreso. Las demos iniciales son el primer nivel de Cuentos, Adivinanzas, Sumas y restas y Misión: primeras palabras.
+8. En **SQL Editor**, ejecuta [`subscription-access.sql`](./subscription-access.sql). Esto configura la activación de planes de prueba sin cobro, los roles administrativos y las protecciones de acceso a contenido, puntos y progreso. Las demos iniciales son un nivel de Sumas y restas y Misión: primeras palabras.
 9. En **SQL Editor**, ejecuta los archivos de niveles que quieras publicar. Para cargar las cinco Aventuras interactivas bilingües, ejecuta [`interactive-stories-levels-01-to-05.sql`](./game-content/categories/stories/interactive-stories/volume-01/interactive-stories-levels-01-to-05.sql). Para Multiplicaciones y divisiones, ejecuta [`levels-01-to-03.sql`](./game-content/categories/math/math-multiplication-division/volume-01/levels-01-to-03.sql) y después [`levels-04-to-05.sql`](./game-content/categories/math/math-multiplication-division/volume-01/levels-04-to-05.sql). Para Misión: primeras palabras, ejecuta [`levels-01-to-05.sql`](./game-content/categories/words/first-words/volume-01/levels-01-to-05.sql).
 10. Copia `.env.example` como `.env.local` en la raíz del proyecto y completa `REACT_APP_SUPABASE_URL` y `REACT_APP_SUPABASE_ANON_KEY` con los datos de **Project Settings → API**. La URL debe ser solo la URL base del proyecto (por ejemplo, `https://tu-proyecto.supabase.co`), sin `/rest/v1` ni `/auth/v1`.
 11. Reinicia `npm start` para que Create React App cargue las variables.
@@ -15,29 +15,37 @@
 
 Usa únicamente la clave pública `anon` en el frontend. Nunca incluyas la clave `service_role` en la aplicación.
 
-Los puntos y el progreso en la nube requieren una suscripción activa, no solo iniciar sesión. Las cuentas gratuitas pueden jugar únicamente los niveles marcados como demo y no reciben puntos guardados. `subscription-access.sql` incluye instrucciones para activar o quitar manualmente Plus a una cuenta de prueba; esa edición se hace en SQL Editor, nunca desde el frontend. En `/plus`, inicia sesión y usa **Actualizar estado** después de cambiar la suscripción en Supabase. Los botones de plan son todavía una maqueta: no procesan pagos.
+Si la consola muestra `permission denied for function get_current_user_achievements`, vuelve a ejecutar [`subscription-access.sql`](./subscription-access.sql) en **SQL Editor** para aplicar los permisos RPC. Como reparación puntual, puedes ejecutar:
 
-Para elegir otras demos, cambia `free_demo_max_level` en `public.games`: `0` bloquea el juego para cuentas gratuitas y un número positivo permite esa cantidad de niveles iniciales. La política de `game_content` aplica el límite también a las consultas directas; las rutas de juegos y las funciones de puntos/progreso lo verifican por separado.
+```sql
+grant execute on function public.get_current_user_achievements() to authenticated;
+```
+
+Los puntos y el progreso en la nube requieren una suscripción activa, no solo iniciar sesión. Las cuentas gratuitas pueden jugar únicamente las demos y no reciben puntos guardados. Plus tampoco abre todo el catálogo de inmediato: Matemáticas y Palabras son las categorías iniciales; las demás categorías y los juegos tienen requisitos propios de puntos y, cuando corresponda, un logro alternativo. Para espaciar el avance, las categorías usan hitos de 10 a 100 puntos y los juegos tienen umbrales individuales; además, las tarjetas muestran el requisito de cada categoría y juego. Los logros alternativos incluyen completar el primer nivel, explorar tres categorías, probar cinco juegos, completar diez niveles, y alcanzar 25 o 100 puntos. Se puede ajustar el ritmo modificando `unlock_points` y `unlock_achievement` en el catálogo. Si la base ya está configurada, vuelve a ejecutar `game-catalog.sql` y luego `subscription-access.sql` para aplicar estos requisitos tanto al catálogo como a las comprobaciones de acceso. Los puntos se obtienen al completar actividades que los otorgan. Mientras no haya un proveedor de pagos conectado, elegir un plan en `/plus` activa inmediatamente una suscripción de prueba por 30 días (mensual) o 365 días (anual), sin realizar cobros. Esta activación queda registrada como `manual_test` y está disponible para las cuentas autenticadas para facilitar las pruebas; desactívala o elimínala antes de habilitar pagos reales.
+
+El panel `/admin` solo aparece para cuentas con `profiles.role = 'admin'`. Después de registrar la cuenta que administrarás, asígnale ese rol una sola vez desde **SQL Editor**:
+
+Antes de ejecutar el `update` siguiente, ejecuta el archivo actualizado [`subscription-access.sql`](./subscription-access.sql) completo en **SQL Editor** y confirma que finalice sin errores. Ese script agrega la columna `profiles.role` y las funciones seguras que necesita el panel. Si ya habías ejecutado una versión anterior, vuelve a ejecutar la actualizada; es idempotente.
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = (
+  select id
+  from auth.users
+  where email = 'correo-del-admin@example.com'
+);
+```
+
+El panel permite revisar cuentas, puntos, suscripciones y progreso por juego, y editar el nombre visible o el plan de prueba. Las funciones de Supabase vuelven a verificar el rol antes de exponer datos o aplicar cambios; el frontend no puede asignar roles ni consultar otras cuentas directamente. Si se asigna el rol mientras la cuenta ya tiene una sesión abierta, vuelve a iniciar sesión para que aparezca el botón administrativo.
+
+La demo se limita a dos juegos (`math-addition` y `first-words`) con un nivel inicial cada uno. Para cambiar qué juegos son demo, actualiza `free_demo_max_level` en `public.games`: `0` bloquea el juego para cuentas gratuitas y un número positivo permite esa cantidad de niveles iniciales. La política de `game_content` aplica el límite también a las consultas directas; las rutas de juegos y las funciones de puntos/progreso lo verifican por separado.
 
 ### Probar una cuenta gratuita y una cuenta Plus
 
 1. Registra dos cuentas normales desde la app.
-2. Para convertir una en Plus de prueba, ejecuta esto en **SQL Editor**, reemplazando el correo:
-
-```sql
-insert into public.user_subscriptions (user_id, plan_id, status, source, expires_at)
-select id, 'monthly', 'active', 'manual_test', now() + interval '30 days'
-from auth.users
-where email = 'correo-de-prueba@example.com'
-on conflict (user_id) do update
-set plan_id = excluded.plan_id,
-    status = excluded.status,
-    source = excluded.source,
-    expires_at = excluded.expires_at,
-    updated_at = now();
-```
-
-3. Inicia sesión con cada cuenta y compara las demos, los bloqueos y los puntos. Después de activar Plus, abre `/plus` y pulsa **Actualizar estado**. Para volver a probarla como gratuita, elimina su fila de `public.user_subscriptions` desde SQL Editor.
+2. Inicia sesión con cada una, abre `/plus` y elige el plan mensual o anual. La suscripción de prueba queda activa inmediatamente y podrás comparar los desbloqueos, puntos y progreso entre cuentas.
+3. Para volver a dejar una cuenta gratuita, usa el panel `/admin` para quitarle el plan o elimina su fila de `public.user_subscriptions` desde **SQL Editor**.
 
 ## Catálogo de categorías y juegos
 
@@ -53,4 +61,4 @@ Misión: primeras palabras tiene cinco niveles de cinco retos: completar vocales
 
 Con Plus activo, el avance se guarda por cuenta, juego y volumen, y se comparte al cambiar de idioma. Al completar un nivel, la app guarda el avance y abre automáticamente el siguiente nivel publicado. Las cuentas gratuitas solo reciben el contenido marcado como demo y su avance no se guarda en la nube. Los niveles deben publicarse en orden, sin saltos. Si Supabase no está configurado, los juegos migrados conservan contenido local de demostración; si Supabase está configurado, usan el contenido publicado en la nube y muestran un error si no logran cargarlo o guardar el progreso. El bucket de imágenes es público para lectura y no concede permisos de carga desde el frontend; sube archivos desde el Dashboard de Supabase.
 
-`game-catalog.sql` y los scripts de niveles son idempotentes: se pueden volver a ejecutar sin sobrescribir contenido existente. El catálogo conserva Eco musical y lo agrupa, junto con el nuevo quiz, bajo Arte y música; al reejecutarlo mueve los juegos de la categoría anterior de Canciones y elimina esa categoría vacía. `game-progress.sql` crea la tabla genérica `user_game_progress` y la función `complete_game_level`, que validan que los niveles se completen en orden. `subscription-access.sql` añade el límite de demos y actualiza las políticas para reservar puntos y progreso en la nube a suscriptores activos. Si la base ya está configurada, ejecuta los scripts actualizados en el orden numerado del inicio de este README y luego el contenido que quieras publicar. `game-progress.sql` además consolida el progreso separado por idioma en un único avance por juego y volumen.
+`game-catalog.sql` y los scripts de niveles son idempotentes: se pueden volver a ejecutar sin sobrescribir contenido existente. El catálogo conserva Eco musical y lo agrupa, junto con el nuevo quiz, bajo Arte y música; al reejecutarlo mueve los juegos de la categoría anterior de Canciones y elimina esa categoría vacía. `game-progress.sql` crea la tabla genérica `user_game_progress` y la función `complete_game_level`, que validan que los niveles se completen en orden. `subscription-access.sql` aplica el límite de demos y valida los requisitos de puntos o logros tanto al consultar contenido como al sumar puntos o guardar progreso. Si la base ya está configurada, vuelve a ejecutar los scripts actualizados en el orden numerado del inicio de este README y luego el contenido que quieras publicar. `game-progress.sql` además consolida el progreso separado por idioma en un único avance por juego y volumen.

@@ -23,7 +23,9 @@
     "openMenu": "Open category menu",
     "closeMenu": "Close menu",
     "subscribe": "Subscribe!",
+    "myPlan": "My plan",
     "login": "Sign in",
+    "admin": "Admin panel",
     "categories": {
       "songs": "Songs",
       "artMusic": "Art and music",
@@ -501,6 +503,25 @@
     "categoryGamesTitle": "Games in this category",
     "gameComingSoon": "Coming soon!",
     "plusOnly": "EduFan Plus only",
+    "pointsSyncError": "Points could not be loaded to check this unlock.",
+    "achievementSyncError": "Achievements could not be loaded to check unlocks.",
+    "unlockAtPoints": "Unlock at {points} points",
+    "plusUnlockAtPoints": "With Plus: unlock at {points} points",
+    "unlockAtAchievement": "Unlock with the “{achievement}” achievement",
+    "plusUnlockAtAchievement": "With Plus: unlock with the “{achievement}” achievement",
+    "unlockAtPointsOrAchievement": "Unlock at {points} points or with the “{achievement}” achievement",
+    "plusUnlockAtPointsOrAchievement": "With Plus: unlock at {points} points or with the “{achievement}” achievement",
+    "categoryUnlockRule": "Category: {rule}",
+    "gameUnlockRule": "Game: {rule}",
+    "gameLockedAtPoints": "This game unlocks when you reach {points} points.",
+    "unlockDialogTitle": "You did it!",
+    "unlockDialogDescription": "You unlocked new content and achievements! Keep playing to discover more.",
+    "unlockedCategory": "Category",
+    "unlockedGame": "Game",
+    "unlockedCategoriesTitle": "Categories unlocked",
+    "unlockedGamesTitle": "Games unlocked",
+    "unlockedAchievementsTitle": "Achievements earned",
+    "closeUnlockDialog": "Let's play!",
     "catalogLoading": "Loading categories and games...",
     "catalogError": "The catalog could not be loaded. Check your connection and try again.",
     "catalogRetry": "Try again",
@@ -712,20 +733,22 @@
   "plusPage": {
     "eyebrow": "EduFan Plus",
     "title": "More games, more fun!",
-    "description": "Unlock all of EduFan and keep learning at your own pace.",
+    "description": "Complete challenges, earn points, and open new adventures at your own pace.",
     "viewPlans": "View plans",
     "benefitsTitle": "An adventure full of benefits",
-    "benefitsDescription": "Everything you need to learn, play, and keep growing.",
+    "benefitsDescription": "EduFan Plus supports every achievement and saves the player's progress.",
     "benefits": {
-      "allGames": "All categories unlocked",
-      "unlimitedLevels": "Unlimited levels",
+      "allGames": "Categories and games unlocked with points",
+      "unlimitedLevels": "New levels as you complete challenges",
       "adFree": "Ad-free",
-      "specialAchievements": "Special achievements",
-      "weeklyContent": "New content every week",
+      "specialAchievements": "Achievements to celebrate your progress",
+      "weeklyContent": "More games and challenges to discover",
       "cloudProgress": "Progress saved in the cloud"
     },
     "plansTitle": "Choose your plan",
-    "plansDescription": "The same full experience, with an option that works for you.",
+    "plansDescription": "Every plan supports your progress without skipping achievements.",
+    "progressionNote": "Complete games to earn points: reach each goal to open new games and categories.",
+    "demoNote": "Try two free games: First Words and Add and Subtract, with one level each.",
     "plans": {
       "monthly": "Monthly plan",
       "yearly": "Yearly plan"
@@ -739,17 +762,76 @@
     "popular": "Best value!",
     "choosePlan": "Choose this plan",
     "selected": "Plan selected",
-    "checkoutUnavailable": "Online subscription payments are not enabled yet. For now, you can create a free account.",
+    "activateForTesting": "Activate for testing",
+    "activating": "Activating plan...",
+    "activatingNotice": "Your test plan is being activated...",
+    "testPlanNotice": "Test plan active. No payment will be charged.",
+    "signInToActivate": "Sign in to activate this test plan.",
+    "activationError": "The plan could not be activated. Check your connection and try again.",
+    "login": "Sign in",
     "freeAccountStatus": "You are using a free account. You can try the available demos.",
     "subscriberStatus": "EduFan Plus is active on this account.",
+    "activePlan": "Plus {plan}",
+    "planNames": {
+      "monthly": "monthly",
+      "yearly": "yearly"
+    },
+    "expiresOn": "Expires on {date}",
+    "noExpiry": "No expiration",
     "refreshSubscription": "Refresh status",
     "checkingSubscription": "Checking subscription...",
     "subscriptionError": "The subscription status could not be checked. Check your connection or try again.",
+    "pointsSyncError": "Your points could not be loaded. Check your connection and try again.",
+    "gameLockedAtPoints": "This game unlocks when you reach {points} points.",
     "viewProgress": "View my achievements and progress",
     "createAccount": "Create account",
     "categoryTitle": "Go Play!",
     "bottomTitle": "Your next adventure is waiting!",
-    "bottomDescription": "Create your account and start playing on EduFan."
+    "bottomDescription": "Try the demo, then earn points with Plus to discover more games."
+  },
+  "myPlanPage": {
+    "title": "My plan",
+    "description": "Check your EduFan Plus plan status and expiration date.",
+    "updatePlan": "Update plan",
+    "viewPlans": "View plans",
+    "viewProgress": "View my achievements and progress",
+    "signInPrompt": "Sign in to check your plan.",
+    "login": "Sign in"
+  },
+  "adminPage": {
+    "title": "Admin panel",
+    "description": "Review accounts, subscriptions, and each player's progress.",
+    "loading": "Checking administrator access...",
+    "roleError": "Your administrator role could not be verified. Reload the page and try again.",
+    "accessDenied": "This section is available to administrator accounts only.",
+    "refresh": "Refresh",
+    "loadError": "Accounts could not be loaded. Check Supabase permissions and try again.",
+    "accounts": "Accounts",
+    "noAccounts": "There are no registered accounts yet.",
+    "unnamed": "No name",
+    "activePlan": "{plan} active",
+    "freePlan": "No active plan",
+    "editTitle": "Edit account",
+    "displayName": "Display name",
+    "plan": "Test plan",
+    "noPlan": "No plan",
+    "plans": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "activeSubscription": "Active subscription",
+    "saving": "Saving...",
+    "save": "Save changes",
+    "saveError": "Changes could not be saved. Try again.",
+    "saved": "Account updated.",
+    "progressTitle": "Player progress",
+    "points": "Points",
+    "role": "Role",
+    "expires": "Expires",
+    "noExpiry": "No expiration",
+    "volume": "Volume",
+    "level": "Level completed",
+    "noProgress": "This account does not have saved progress yet."
   },
   "progressPage": {
     "title": "My progress and achievements",
@@ -762,7 +844,11 @@
       "points": "Points",
       "startedGames": "Games started",
       "completedGames": "Games completed",
-      "categories": "Categories explored"
+      "completedLevels": "Levels completed",
+      "categories": "Categories explored",
+      "unlockedCategories": "Categories unlocked",
+      "unlockedGames": "Games unlocked",
+      "earnedAchievements": "Achievements earned"
     },
     "achievementsTitle": "Special achievements",
     "achievementProgress": "Achievement progress",
@@ -775,6 +861,10 @@
     "noGames": "You haven't started a game yet.",
     "categoriesTitle": "Categories explored",
     "noCategories": "You haven't explored a category yet. Choose a game to get started!",
+    "unlockedCategoriesTitle": "Categories unlocked",
+    "noUnlockedCategories": "There are no unlocked categories yet.",
+    "unlockedGamesTitle": "Games unlocked",
+    "noUnlockedGames": "There are no unlocked games yet.",
     "achievements": {
       "firstGame": {
         "title": "First big step",
@@ -791,6 +881,14 @@
       "gameCollector": {
         "title": "Game collector",
         "description": "Try five different games."
+      },
+      "levelCollector": {
+        "title": "Big explorer",
+        "description": "Complete ten levels."
+      },
+      "hundredPoints": {
+        "title": "Century club",
+        "description": "Earn 100 points."
       }
     }
   }

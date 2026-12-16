@@ -148,7 +148,7 @@
 
 :root[data-theme="dark"] .category-link.active {
   color: #20243a;
-  background: #d7f8f2;
+  background: #d7f8f2c2;
 }
 
 .category-coral svg { color: #ffb18e; }
@@ -250,6 +250,13 @@
 .header-account-menu .MuiMenuItem-root svg {
   color: #ffdf57;
   font-size: 17px;
+}
+
+.unlock-dialog-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
 }
 
 .mobile-navigation-drawer .header-user-menu-trigger {
@@ -396,7 +403,13 @@
 
 .mobile-navigation-drawer {
   width: min(360px, 88vw);
+  height: 100vh;
+  height: 100dvh;
   padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: #59cfce !important;
 }
 
@@ -426,8 +439,14 @@
 }
 
 .mobile-category-navigation {
+  min-height: 0;
+  flex: 1 1 auto;
   display: grid;
+  align-content: start;
   gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 4px 0;
 }
 
 .mobile-category-navigation .category-link {

@@ -33,12 +33,12 @@ export function GameCatalogProvider({ children }) {
         const [categoryResult, gameResult] = await Promise.all([
           supabase
             .from("game_categories")
-            .select("id, title_es, title_en, description_es, description_en, icon, color, sort_order")
+            .select("id, title_es, title_en, description_es, description_en, icon, color, sort_order, unlock_points, unlock_achievement")
             .eq("is_published", true)
             .order("sort_order"),
           supabase
             .from("games")
-            .select("id, category_id, title_es, title_en, description_es, description_en, icon, color, route, sort_order, free_demo_max_level")
+            .select("id, category_id, title_es, title_en, description_es, description_en, icon, color, route, sort_order, free_demo_max_level, unlock_points, unlock_achievement")
             .eq("is_published", true)
             .order("sort_order"),
         ]);
@@ -48,12 +48,16 @@ export function GameCatalogProvider({ children }) {
         const languageSuffix = language === "es" ? "es" : "en";
         const localizedCategories = (categoryResult.data || []).map((category) => ({
           ...category,
+          unlockPoints: Number(category.unlock_points) || 0,
+          unlockAchievement: category.unlock_achievement || null,
           title: category[`title_${languageSuffix}`],
           description: category[`description_${languageSuffix}`],
         }));
         const localizedGames = (gameResult.data || []).map((game) => ({
           ...game,
           freeDemoMaxLevel: Number(game.free_demo_max_level) || 0,
+          unlockPoints: Number(game.unlock_points) || 0,
+          unlockAchievement: game.unlock_achievement || null,
           title: game[`title_${languageSuffix}`],
           description: game[`description_${languageSuffix}`],
         }));

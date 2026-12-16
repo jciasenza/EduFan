@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { Alert, Box, Button, Card, Typography } from "@mui/material";
+import { Alert, Box, Card, Typography } from "@mui/material";
 import {
   AllInclusive,
   AutoAwesome,
@@ -29,12 +29,13 @@ export default function PlusPage() {
   const { translations } = useLanguage();
   const t = translations.plusPage || {};
   const [selectedPlan, setSelectedPlan] = useState(null);
+  const [activatingPlan, setActivatingPlan] = useState(null);
+  const [activationError, setActivationError] = useState(false);
+  const [activationSucceeded, setActivationSucceeded] = useState(false);
   const {
     user,
     isSubscriber,
-    subscriptionLoading,
-    subscriptionError,
-    refreshSubscription,
+    activateTestSubscription,
   } = useAuth();
   const navigate = useNavigate();
   const plans = [
@@ -53,6 +54,24 @@ export default function PlusPage() {
       popular: true,
     },
   ];
+
+  const choosePlan = async (planId) => {
+    setSelectedPlan(planId);
+    setActivationError(false);
+    setActivationSucceeded(false);
+    if (!user) return;
+
+    setActivatingPlan(planId);
+    try {
+      await activateTestSubscription(planId);
+      setActivationSucceeded(true);
+    } catch (error) {
+      console.error("Could not activate test subscription:", error);
+      setActivationError(true);
+    } finally {
+      setActivatingPlan(null);
+    }
+  };
 
   return (
     <main className="plus-page">
@@ -97,29 +116,6 @@ export default function PlusPage() {
         </div>
       </section>
 
-      {user && (
-        <Alert
-          className="plus-subscription-status"
-          severity={subscriptionError ? "error" : isSubscriber ? "success" : "info"}
-          role="status"
-          action={
-            <Button
-              color="inherit"
-              size="small"
-              disabled={subscriptionLoading}
-              onClick={refreshSubscription}
-            >
-              {subscriptionLoading ? t.checkingSubscription : t.refreshSubscription}
-            </Button>
-          }
-        >
-          {subscriptionError
-            ? t.subscriptionError
-            : isSubscriber
-              ? t.subscriberStatus
-              : t.freeAccountStatus}
-        </Alert>
-      )}
       {user && isSubscriber && (
         <div className="plus-progress-link">
           <AppButton component={Link} to="/mi-progreso" variant="secondary">
@@ -162,6 +158,10 @@ export default function PlusPage() {
         <Typography className="plus-section-description">
           {t.plansDescription}
         </Typography>
+        <div className="plus-progression-note">
+          <Typography>{t.progressionNote}</Typography>
+          <Typography>{t.demoNote}</Typography>
+        </div>
 
         <div className="plus-plan-grid">
           {plans.map((plan) => (
@@ -208,18 +208,39 @@ export default function PlusPage() {
                 className="plus-plan-button"
                 variant={plan.popular ? "primary" : "secondary"}
                 aria-pressed={selectedPlan === plan.id}
-                onClick={() => setSelectedPlan(plan.id)}
+                disabled={Boolean(activatingPlan)}
+                onClick={() => choosePlan(plan.id)}
               >
-                {selectedPlan === plan.id ? t.selected : t.choosePlan}
+                {activatingPlan === plan.id
+                  ? t.activating
+                  : selectedPlan === plan.id && activationSucceeded
+                    ? t.selected
+                    : t.activateForTesting}
               </AppButton>
             </Card>
           ))}
         </div>
 
         {selectedPlan && (
-          <Alert className="plus-checkout-note" severity="info" role="status">
-            <span>{t.checkoutUnavailable}</span>{" "}
-            <Link to="/registrarse">{t.createAccount}</Link>
+          <Alert
+            className="plus-checkout-note"
+            severity={activationError ? "error" : "info"}
+            role={activationError ? "alert" : "status"}
+          >
+            {activationError
+              ? t.activationError
+              : activatingPlan
+                ? t.activatingNotice
+              : user
+                ? t.testPlanNotice
+                : (
+                  <>
+                    {t.signInToActivate}{" "}
+                    <Link to="/iniciar-sesion">{t.login}</Link>
+                    {" · "}
+                    <Link to="/registrarse">{t.createAccount}</Link>
+                  </>
+                )}
           </Alert>
         )}
       </Box>

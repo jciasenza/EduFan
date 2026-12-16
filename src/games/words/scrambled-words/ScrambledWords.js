@@ -14,6 +14,7 @@ import GameToolbar from "../../../components/games/GameToolbar";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import supabase from "../../../lib/supabaseClient";
+import { notifyGameProgressSaved } from "../../gameLevelUtils";
 import "./ScrambledWords.css";
 import Loading from "../../../components/ui/Loading";
 
@@ -316,6 +317,7 @@ export default function ScrambledWords() {
         if (!Number.isSafeInteger(completed) || completed < level) {
           throw new Error("The scrambled words progress response is invalid.");
         }
+        notifyGameProgressSaved();
       } else {
         localStorage.setItem("game-progress:scrambled-words:1", String(level));
       }

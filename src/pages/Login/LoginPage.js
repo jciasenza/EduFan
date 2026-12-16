@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Box,
@@ -26,6 +26,14 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -38,11 +46,14 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signIn(email, password);
+      if (!mounted.current) return;
+      setLoading(false);
       navigate("/");
     } catch (signInError) {
-      setError(signInError.message || t.authError);
-    } finally {
-      setLoading(false);
+      if (mounted.current) {
+        setError(signInError.message || t.authError);
+        setLoading(false);
+      }
     }
   };
 

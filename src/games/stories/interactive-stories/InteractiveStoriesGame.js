@@ -14,6 +14,7 @@ import Loading from "../../../components/ui/Loading";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import supabase from "../../../lib/supabaseClient";
+import { notifyGameProgressSaved } from "../../gameLevelUtils";
 import "./InteractiveStoriesGame.css";
 
 const GAME_ID = "interactive-stories";
@@ -333,6 +334,7 @@ export default function InteractiveStoriesGame() {
         if (!Number.isSafeInteger(completed) || completed < level) {
           throw new Error("The interactive stories progress response is invalid.");
         }
+        notifyGameProgressSaved();
       } else {
         localStorage.setItem(`game-progress:${GAME_ID}:${VOLUME}`, String(level));
       }

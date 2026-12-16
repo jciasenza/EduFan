@@ -27,11 +27,24 @@ export function AuthProvider({ children }) {
   const [points, setPoints] = useState(0);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [pointsSyncError, setPointsSyncError] = useState(false);
+  const [pointsLoading, setPointsLoading] = useState(false);
   const [isSubscriber, setIsSubscriber] = useState(false);
+  const [subscriptionPlan, setSubscriptionPlan] = useState(null);
+  const [subscriptionExpiresAt, setSubscriptionExpiresAt] = useState(null);
   const [subscriptionLoading, setSubscriptionLoading] = useState(false);
   const [subscriptionError, setSubscriptionError] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminRoleLoading, setAdminRoleLoading] = useState(false);
+  const [adminRoleError, setAdminRoleError] = useState(false);
+  const [achievements, setAchievements] = useState([]);
+  const [achievementsLoading, setAchievementsLoading] = useState(false);
+  const [achievementsInitialized, setAchievementsInitialized] = useState(false);
+  const [achievementsError, setAchievementsError] = useState(false);
   const subscriptionRequest = useRef(0);
+  const achievementRequest = useRef(0);
+  const currentSubscriber = useRef(isSubscriber);
   const currentUser = useRef(user);
+  currentSubscriber.current = isSubscriber;
   currentUser.current = user;
 
   useEffect(() => {
@@ -47,9 +60,19 @@ export function AuthProvider({ children }) {
       if (currentUser.current?.id !== nextUser?.id) {
         setPoints(0);
         setPointsSyncError(false);
+        setPointsLoading(Boolean(nextUser));
         setIsSubscriber(false);
+        setSubscriptionPlan(null);
+        setSubscriptionExpiresAt(null);
         setSubscriptionLoading(Boolean(nextUser));
         setSubscriptionError(false);
+        setIsAdmin(false);
+        setAdminRoleLoading(Boolean(nextUser));
+        setAdminRoleError(false);
+        setAchievements([]);
+        setAchievementsLoading(Boolean(nextUser));
+        setAchievementsInitialized(false);
+        setAchievementsError(false);
       }
       setUser(nextUser);
       setLoading(false);
@@ -85,9 +108,12 @@ export function AuthProvider({ children }) {
     const requestId = ++subscriptionRequest.current;
     if (!supabase || !user) {
       setIsSubscriber(false);
+      setSubscriptionPlan(null);
+      setSubscriptionExpiresAt(null);
       setSubscriptionLoading(false);
       setSubscriptionError(false);
-      return;
+      setPointsLoading(false);
+      return false;
     }
 
     setSubscriptionLoading(true);
@@ -95,7 +121,7 @@ export function AuthProvider({ children }) {
     try {
       const { data, error } = await supabase
         .from("user_subscriptions")
-        .select("status, expires_at")
+        .select("status, plan_id, expires_at")
         .eq("user_id", user.id)
         .maybeSingle();
       if (error) throw error;
@@ -103,20 +129,82 @@ export function AuthProvider({ children }) {
       if (requestId === subscriptionRequest.current) {
         const isActive = data?.status === "active"
           && (!data.expires_at || new Date(data.expires_at).getTime() > Date.now());
+        if (isActive && !currentSubscriber.current) setPointsLoading(true);
         setIsSubscriber(isActive);
+        setSubscriptionPlan(isActive ? data.plan_id : null);
+        setSubscriptionExpiresAt(isActive ? data.expires_at : null);
+        if (!isActive) {
+          setPoints(0);
+          setPointsSyncError(false);
+          setPointsLoading(false);
+        }
+        return isActive;
       }
+      return false;
     } catch (error) {
       console.error("Could not load subscription status:", error);
       if (requestId === subscriptionRequest.current) {
         setIsSubscriber(false);
+        setSubscriptionPlan(null);
+        setSubscriptionExpiresAt(null);
         setSubscriptionError(true);
+        setPointsLoading(false);
       }
+      return false;
     } finally {
       if (requestId === subscriptionRequest.current) {
         setSubscriptionLoading(false);
       }
     }
   }, [user]);
+
+  const refreshAchievements = useCallback(async () => {
+    const requestId = ++achievementRequest.current;
+    if (!supabase || !user || !isSubscriber) {
+      setAchievements([]);
+      setAchievementsLoading(false);
+      setAchievementsError(false);
+      return [];
+    }
+
+    setAchievementsLoading(true);
+    setAchievementsError(false);
+    try {
+      const { data, error } = await supabase.rpc("get_current_user_achievements");
+      if (error) throw error;
+      if (!Array.isArray(data) || data.some((achievement) => typeof achievement !== "string")) {
+        throw new Error("The achievement response is invalid.");
+      }
+      if (requestId === achievementRequest.current) setAchievements(data);
+      return data;
+    } catch (error) {
+      console.error("Could not load user achievements:", error);
+      if (requestId === achievementRequest.current) {
+        setAchievementsError(true);
+      }
+      return [];
+    } finally {
+      if (requestId === achievementRequest.current) {
+        setAchievementsLoading(false);
+        setAchievementsInitialized(true);
+      }
+    }
+  }, [isSubscriber, user]);
+
+  useEffect(() => {
+    refreshAchievements();
+    return () => {
+      achievementRequest.current += 1;
+    };
+  }, [points, refreshAchievements]);
+
+  useEffect(() => {
+    const handleProgressSaved = () => { refreshAchievements(); };
+    window.addEventListener("edufan:game-progress-saved", handleProgressSaved);
+    return () => {
+      window.removeEventListener("edufan:game-progress-saved", handleProgressSaved);
+    };
+  }, [refreshAchievements]);
 
   useEffect(() => {
     refreshSubscription();
@@ -126,13 +214,45 @@ export function AuthProvider({ children }) {
   }, [refreshSubscription]);
 
   useEffect(() => {
+    let active = true;
+    if (!supabase || !user) {
+      setIsAdmin(false);
+      setAdminRoleLoading(false);
+      setAdminRoleError(false);
+      return () => { active = false; };
+    }
+
+    setAdminRoleLoading(true);
+    setAdminRoleError(false);
+    supabase.rpc("get_current_user_role")
+      .then(({ data, error }) => {
+        if (error) throw error;
+        if (active) setIsAdmin(data === "admin");
+      })
+      .catch((error) => {
+        console.error("Could not load user role:", error);
+        if (active) {
+          setIsAdmin(false);
+          setAdminRoleError(true);
+        }
+      })
+      .finally(() => {
+        if (active) setAdminRoleLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [user]);
+
+  useEffect(() => {
     if (!supabase || !user || !isSubscriber) {
       setPoints(0);
       setPointsSyncError(false);
+      setPointsLoading(false);
       return undefined;
     }
 
     let active = true;
+    setPointsLoading(true);
     supabase
       .from("profiles")
       .select("total_points")
@@ -142,19 +262,34 @@ export function AuthProvider({ children }) {
         if (!active) return;
         if (error) {
           setPointsSyncError(true);
+          setPointsLoading(false);
           return;
         }
         setPoints(Number(data.total_points));
         setPointsSyncError(false);
+        setPointsLoading(false);
       })
       .catch(() => {
-        if (active) setPointsSyncError(true);
+        if (active) {
+          setPointsSyncError(true);
+          setPointsLoading(false);
+        }
       });
 
     return () => {
       active = false;
     };
   }, [user, isSubscriber]);
+
+  const activateTestSubscription = useCallback(async (planId) => {
+    if (!supabase || !user) throw new Error("Inicia sesión para activar un plan de prueba.");
+    const { error } = await supabase.rpc("activate_test_subscription", {
+      p_plan_id: planId,
+    });
+    if (error) throw error;
+    const active = await refreshSubscription();
+    if (!active) throw new Error("No se pudo confirmar la suscripción de prueba.");
+  }, [refreshSubscription, user]);
 
   const signUp = useCallback(async (name, email, password) => {
     if (!supabase) throw new Error("Supabase no está configurado.");
@@ -225,10 +360,22 @@ export function AuthProvider({ children }) {
     loading,
     isConfigured: Boolean(supabase),
     pointsSyncError,
+    pointsLoading,
     isSubscriber,
+    subscriptionPlan,
+    subscriptionExpiresAt,
     subscriptionLoading,
     subscriptionError,
     refreshSubscription,
+    activateTestSubscription,
+    isAdmin,
+    adminRoleLoading,
+    adminRoleError,
+    achievements,
+    achievementsLoading,
+    achievementsInitialized,
+    achievementsError,
+    refreshAchievements,
     signUp,
     signIn,
     requestPasswordReset,
@@ -240,10 +387,22 @@ export function AuthProvider({ children }) {
     points,
     loading,
     pointsSyncError,
+    pointsLoading,
     isSubscriber,
+    subscriptionPlan,
+    subscriptionExpiresAt,
     subscriptionLoading,
     subscriptionError,
     refreshSubscription,
+    activateTestSubscription,
+    isAdmin,
+    adminRoleLoading,
+    adminRoleError,
+    achievements,
+    achievementsLoading,
+    achievementsInitialized,
+    achievementsError,
+    refreshAchievements,
     signUp,
     signIn,
     requestPasswordReset,
