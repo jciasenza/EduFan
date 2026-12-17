@@ -17,6 +17,7 @@ export default function GameFeedbackModal({
   severity = "success",
   title,
   message,
+  messageSeverity = severity,
   actionLabel,
   actionDisabled = false,
   onClose,
@@ -71,7 +72,7 @@ export default function GameFeedbackModal({
 
       {showMessage && (
         <DialogContent className="game-feedback-content">
-          <Alert severity={severity}>{message}</Alert>
+          <Alert severity={messageSeverity}>{message}</Alert>
         </DialogContent>
       )}
 

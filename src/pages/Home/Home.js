@@ -101,6 +101,19 @@ export default function Home() {
     return <Navigate to={isSubscriber ? "/mi-progreso" : "/plus"} replace />;
   }
 
+  const orderedSelectedGames = sortUnlockEntries(
+    selectedGames,
+    (game) => !isGameAccessible(
+      game,
+      selectedCategoryData,
+      selectedCategoryHasDemo,
+    ),
+    (game) => Math.max(
+      Number(selectedCategoryData?.unlockPoints) || 0,
+      Number(game.unlockPoints) || 0,
+    ),
+  ).sort((left, right) => Number(!left.route) - Number(!right.route));
+
   return (
     <main className="kids-home">
       {selectedCategoryData && (
@@ -147,18 +160,7 @@ export default function Home() {
               {t.categoryGamesTitle}
             </Typography>
             <div className="available-games-grid">
-              {sortUnlockEntries(
-                selectedGames,
-                (game) => !isGameAccessible(
-                  game,
-                  selectedCategoryData,
-                  selectedCategoryHasDemo,
-                ),
-                (game) => Math.max(
-                  Number(selectedCategoryData.unlockPoints) || 0,
-                  Number(game.unlockPoints) || 0,
-                ),
-              ).map((game) => {
+              {orderedSelectedGames.map((game) => {
                 const GameIcon = getCatalogIcon(game.icon);
                 const coverImageUrl = getGameCoverUrl(game.id);
                 const categoryIsLocked = !isCategoryAccessible(
@@ -187,6 +189,12 @@ export default function Home() {
                   { categoryIsLocked, gameIsLocked },
                 );
                 const lockedLabel = unlockDetails.join(". ") || t.plusOnly;
+                const cardClassName = [
+                  "available-game-card",
+                  `game-card-${game.color}`,
+                  isLocked && "is-locked",
+                  !game.route && "is-coming-soon",
+                ].filter(Boolean).join(" ");
                 const cardContent = (
                   <GameCardContent
                     Icon={GameIcon}
@@ -201,7 +209,7 @@ export default function Home() {
 
                 return (
                   <Card
-                    className={`available-game-card game-card-${game.color}${isLocked ? " is-locked" : ""}`}
+                    className={cardClassName}
                     key={game.id}
                   >
                     {game.route ? (
@@ -424,7 +432,7 @@ const gameCoverFiles = {
 };
 
 function getGameCoverUrl(gameId) {
-  const imageFile = gameCoverFiles[gameId];
+  const imageFile = gameCoverFiles[gameId] || `${gameId}.png`;
   const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
   if (!imageFile || !supabaseUrl) return "";
 
@@ -470,7 +478,7 @@ function GameCardContent({
       </Box>
       <Box className="game-card-caption">
         <Typography component="h3">{game.title}</Typography>
-        <Typography component="p">{game.description}</Typography>
+        {game.route && <Typography component="p">{game.description}</Typography>}
         {comingSoonLabel && (
           <Typography component="span" className="game-coming-soon-label">
             {comingSoonLabel}

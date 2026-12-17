@@ -1,5 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap");
 
+@font-face {
+  font-family: "Simply Playful";
+  src: url("../public/Simply%20Playful.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -12,6 +20,7 @@
   --border: #dfe8ff;
   --font-body: "Nunito", "Segoe UI", sans-serif;
   --font-heading: "AmazingKids", "Nunito", "Segoe UI", sans-serif;
+  --font-numbers: "Simply Playful", "Nunito", "Segoe UI", sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -37,6 +46,10 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
+}
+
+.game-number {
+  font-family: var(--font-numbers);
 }
 
 .app-shell {

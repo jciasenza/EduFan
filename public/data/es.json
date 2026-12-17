@@ -562,6 +562,18 @@
         "title": "Rompecabezas de animales",
         "description": "Arma la imagen pieza por pieza."
       },
+      "jigsawPuzzles": {
+        "title": "Rompecabezas de paisajes",
+        "description": "Arma paisajes pieza por pieza."
+      },
+      "picturePuzzles": {
+        "title": "Completa la imagen",
+        "description": "Descubre qué piezas faltan para completar cada imagen."
+      },
+      "shadowPuzzles": {
+        "title": "Encuentra la figura espacial",
+        "description": "Relaciona cada figura con su silueta."
+      },
       "english": {
         "title": "Aprende inglés",
         "description": "Practica palabras en inglés de forma divertida."
@@ -590,6 +602,10 @@
         "title": "Series numéricas",
         "description": "Descubre el patrón y encuentra el número que falta."
       },
+      "numberTracing": {
+        "title": "Recorrido de números",
+        "description": "Conecta los números del 0 al 9 siguiendo el recorrido."
+      },
       "multiplicationDivision": {
         "title": "Multiplicaciones y divisiones",
         "description": "Practica las tablas y divisiones exactas con desafíos divertidos."
@@ -605,10 +621,245 @@
       "firstWords": {
         "title": "Misión: primeras palabras",
         "description": "Aprende las vocales y consonantes y forma tus primeras palabras."
+      },
+      "letterTracing": {
+        "title": "Recorrido de letras",
+        "description": "Practica primero las vocales, luego las consonantes y finalmente mezcladas."
+      },
+      "rhythmChallenge": {
+        "title": "Ritmo musical",
+        "description": "Próximamente: sigue el ritmo y completa las secuencias."
+      },
+      "instrumentSounds": {
+        "title": "¿Qué instrumento suena?",
+        "description": "Próximamente: reconoce instrumentos por su sonido."
+      },
+      "drawToMusic": {
+        "title": "Dibuja con música",
+        "description": "Próximamente: crea dibujos inspirados en melodías."
+      },
+      "storySequence": {
+        "title": "Ordena el cuento",
+        "description": "Próximamente: ordena las escenas para reconstruir una historia."
+      },
+      "createStory": {
+        "title": "Crea tu aventura",
+        "description": "Próximamente: elige personajes y crea tu propio cuento."
+      },
+      "storyCharacters": {
+        "title": "Personajes y escenarios",
+        "description": "Próximamente: combina personajes y lugares para inventar historias."
+      },
+      "soundRiddles": {
+        "title": "Adivinanzas de sonidos",
+        "description": "Próximamente: escucha con atención y descubre qué suena."
+      },
+      "pictureRiddles": {
+        "title": "Adivinanzas con imágenes",
+        "description": "Próximamente: resuelve pistas usando imágenes."
+      },
+      "whoAmI": {
+        "title": "¿Quién soy?",
+        "description": "Próximamente: descubre personajes y animales con pistas."
+      },
+      "logicRiddles": {
+        "title": "Desafíos de ingenio",
+        "description": "Próximamente: resuelve pequeños retos de lógica."
+      },
+      "fastTongueTwisters": {
+        "title": "Trabalenguas veloces",
+        "description": "Próximamente: practica frases cada vez más rápidas."
+      },
+      "rhymingWords": {
+        "title": "Palabras que riman",
+        "description": "Próximamente: encuentra palabras con sonidos parecidos."
+      },
+      "finishThePhrase": {
+        "title": "Completa la frase",
+        "description": "Próximamente: completa frases y juega con sus sonidos."
+      },
+      "soundChallenge": {
+        "title": "Desafío de sonidos",
+        "description": "Próximamente: repite secuencias de sonidos y palabras."
+      },
+      "colorMemory": {
+        "title": "Memoria de colores",
+        "description": "Próximamente: encuentra parejas de colores."
+      },
+      "sequenceMemory": {
+        "title": "Secuencias de memoria",
+        "description": "Próximamente: recuerda y repite cada secuencia."
+      },
+      "soundMemory": {
+        "title": "Memoria de sonidos",
+        "description": "Próximamente: encuentra los sonidos que hacen pareja."
+      },
+      "vehicleMemory": {
+        "title": "Memoria de vehículos",
+        "description": "Próximamente: encuentra parejas de vehículos."
+      },
+      "shapeMatch": {
+        "title": "Parejas de figuras",
+        "description": "Próximamente: une las figuras que tienen la misma forma."
+      },
+      "colorMix": {
+        "title": "Mezcla de colores",
+        "description": "Próximamente: descubre qué colores aparecen al mezclarlos."
+      },
+      "patternBuilder": {
+        "title": "Crea patrones",
+        "description": "Próximamente: completa secuencias de formas y colores."
+      },
+      "shapeHunt": {
+        "title": "Busca las formas",
+        "description": "Próximamente: encuentra figuras escondidas en cada escena."
+      },
+      "letterPuzzle": {
+        "title": "Rompecabezas de letras",
+        "description": "Próximamente: arma imágenes mientras practicas letras."
+      },
+      "englishListening": {
+        "title": "Escucha en inglés",
+        "description": "Próximamente: escucha palabras y elige su significado."
+      },
+      "languageMemory": {
+        "title": "Memoria de idiomas",
+        "description": "Próximamente: une palabras con su traducción."
+      },
+      "everydayPhrases": {
+        "title": "Frases cotidianas",
+        "description": "Próximamente: practica expresiones de todos los días."
+      },
+      "spaceExplorer": {
+        "title": "Exploradores del espacio",
+        "description": "Próximamente: descubre planetas y misterios del espacio."
+      },
+      "animalScience": {
+        "title": "El mundo de los animales",
+        "description": "Próximamente: aprende sobre animales y sus hábitats."
+      },
+      "humanBody": {
+        "title": "El cuerpo humano",
+        "description": "Próximamente: explora el cuerpo y sus sentidos."
+      },
+      "simpleExperiments": {
+        "title": "Experimentos sencillos",
+        "description": "Próximamente: observa y descubre cómo pasan las cosas."
+      },
+      "ancientCivilizations": {
+        "title": "Civilizaciones antiguas",
+        "description": "Próximamente: conoce pueblos y culturas del pasado."
+      },
+      "historyTimeline": {
+        "title": "Línea del tiempo",
+        "description": "Próximamente: ordena hechos importantes de la historia."
+      },
+      "worldExplorers": {
+        "title": "Grandes exploradores",
+        "description": "Próximamente: sigue viajes y descubrimientos por el mundo."
+      },
+      "historicInventions": {
+        "title": "Inventos que cambiaron el mundo",
+        "description": "Próximamente: descubre inventos de distintas épocas."
+      },
+      "clockAndTime": {
+        "title": "Reloj y tiempo",
+        "description": "Próximamente: aprende a leer la hora y organizar el día."
+      },
+      "wordSearch": {
+        "title": "Sopa de letras",
+        "description": "Próximamente: encuentra palabras escondidas entre letras."
+      },
+      "soundOrchestra": {
+        "title": "Orquesta de sonidos",
+        "description": "Próximamente: combina sonidos para crear una pequeña orquesta."
+      },
+      "storybookCreator": {
+        "title": "Crea tu libro de cuentos",
+        "description": "Próximamente: inventa y organiza las páginas de un cuento."
+      },
+      "riddleAdventure": {
+        "title": "Aventura de acertijos",
+        "description": "Próximamente: supera pistas para avanzar en la aventura."
+      },
+      "pronunciationRace": {
+        "title": "Carrera de pronunciación",
+        "description": "Próximamente: practica palabras y frases en una carrera."
+      },
+      "pictureMemory": {
+        "title": "Memoria de imágenes",
+        "description": "Próximamente: recuerda imágenes y encuentra sus parejas."
+      },
+      "colorByNumber": {
+        "title": "Colorea por número",
+        "description": "Próximamente: completa dibujos siguiendo números y colores."
+      },
+      "puzzleAdventure": {
+        "title": "Aventura de rompecabezas",
+        "description": "Próximamente: resuelve rompecabezas para descubrir una aventura."
+      },
+      "englishWordBuilder": {
+        "title": "Arma palabras en inglés",
+        "description": "Próximamente: combina letras para formar palabras en inglés."
+      },
+      "weatherLab": {
+        "title": "Laboratorio del clima",
+        "description": "Próximamente: descubre cómo cambian el clima y las estaciones."
+      },
+      "dinosaurEra": {
+        "title": "La era de los dinosaurios",
+        "description": "Próximamente: explora el mundo prehistórico."
+      },
+      "mathPuzzle": {
+        "title": "Rompecabezas matemático",
+        "description": "Próximamente: resuelve cuentas para completar cada desafío."
+      },
+      "syllableGame": {
+        "title": "Juego de sílabas",
+        "description": "Próximamente: combina sílabas para formar palabras."
       }
     },
     "categoryTitle": "¡Vamos a jugar!",
     "categoryComingSoon": "Estamos preparando actividades súper divertidas para esta categoría."
+  },
+  "tracingGame": {
+    "numbers": {
+      "title": "Recorrido de números",
+      "description": "Conecta cada número en orden para completar el camino.",
+      "instruction": "Empieza en el primer número y arrastra sin soltar:"
+    },
+    "letters": {
+      "title": "Recorrido de letras",
+      "description": "Sigue el recorrido para descubrir las letras en orden.",
+      "instruction": "Empieza en la primera letra y arrastra sin soltar:"
+    },
+    "shared": {
+      "level": "Nivel",
+      "points": "Niveles",
+      "exit": "Salir del juego",
+      "connected": "Conectados",
+      "of": "de",
+      "progress": "Progreso del recorrido",
+      "contentLoading": "Preparando el recorrido...",
+      "contentLoadError": "No se pudieron cargar los niveles. Revisa la conexión y que estén publicados.",
+      "progressLoadError": "No se pudo cargar tu progreso guardado. Revisa la conexión e inténtalo otra vez.",
+      "progressSaveError": "No se pudo guardar tu progreso. Revisa la conexión e inténtalo otra vez.",
+      "localContentNotice": "Estás jugando con el contenido de demostración incluido en la app; el banco en la nube no está configurado.",
+      "retry": "Reintentar",
+      "undo": "Deshacer",
+      "hint": "Pista",
+      "resetBoard": "Reiniciar tablero",
+      "levelComplete": "¡Nivel superado! Ahora sigue",
+      "levelFinished": "¡Excelente! Completaste el recorrido.",
+      "collisionTitle": "¡Ups! Hubo un choque",
+      "collisionMessage": "El trazo tocó otra letra o número o repitió una casilla. Inténtalo otra vez.",
+      "nextLevel": "Guardar y seguir",
+      "finishGame": "Guardar y terminar",
+      "savingProgress": "Guardando progreso...",
+      "allLevelsComplete": "¡Completaste los quince niveles!",
+      "finalScore": "Niveles completados",
+      "playAgain": "Repetir último nivel"
+    }
   },
   "firstWordsGame": {
     "title": "Misión: primeras palabras",

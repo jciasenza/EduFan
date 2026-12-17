@@ -562,6 +562,18 @@
         "title": "Animal's puzzle",
         "description": "Put the picture together piece by piece."
       },
+      "jigsawPuzzles": {
+        "title": "Landscape jigsaw puzzles",
+        "description": "Put landscape pictures together piece by piece."
+      },
+      "picturePuzzles": {
+        "title": "Complete the picture",
+        "description": "Find the missing pieces to complete each picture."
+      },
+      "shadowPuzzles": {
+        "title": "Space silhouettes",
+        "description": "Match each shape to its shadow."
+      },
       "english": {
         "title": "Learn English",
         "description": "Practice English words in a fun way."
@@ -590,6 +602,10 @@
         "title": "Number sequences",
         "description": "Find the pattern and discover the missing number."
       },
+      "numberTracing": {
+        "title": "Number trail",
+        "description": "Connect the numbers from 0 to 9 to follow the path."
+      },
       "multiplicationDivision": {
         "title": "Multiplication and division",
         "description": "Practice times tables and exact division with fun challenges."
@@ -605,10 +621,245 @@
       "firstWords": {
         "title": "First words mission",
         "description": "Learn vowels and consonants and build your first words."
+      },
+      "letterTracing": {
+        "title": "Letter trail",
+        "description": "Practice vowels first, then consonants, and finally mixed sequences."
+      },
+      "rhythmChallenge": {
+        "title": "Musical rhythm",
+        "description": "Coming soon: follow the beat and complete each sequence."
+      },
+      "instrumentSounds": {
+        "title": "Which instrument is playing?",
+        "description": "Coming soon: recognize instruments by their sound."
+      },
+      "drawToMusic": {
+        "title": "Draw to the music",
+        "description": "Coming soon: create drawings inspired by melodies."
+      },
+      "storySequence": {
+        "title": "Put the story in order",
+        "description": "Coming soon: arrange the scenes to rebuild a story."
+      },
+      "createStory": {
+        "title": "Create your adventure",
+        "description": "Coming soon: choose characters and create your own story."
+      },
+      "storyCharacters": {
+        "title": "Characters and settings",
+        "description": "Coming soon: combine characters and places to invent stories."
+      },
+      "soundRiddles": {
+        "title": "Sound riddles",
+        "description": "Coming soon: listen closely and guess what you hear."
+      },
+      "pictureRiddles": {
+        "title": "Picture riddles",
+        "description": "Coming soon: solve clues using pictures."
+      },
+      "whoAmI": {
+        "title": "Who am I?",
+        "description": "Coming soon: discover characters and animals from clues."
+      },
+      "logicRiddles": {
+        "title": "Brain teasers",
+        "description": "Coming soon: solve short logic challenges."
+      },
+      "fastTongueTwisters": {
+        "title": "Fast tongue twisters",
+        "description": "Coming soon: practice phrases that get faster and faster."
+      },
+      "rhymingWords": {
+        "title": "Rhyming words",
+        "description": "Coming soon: find words with similar sounds."
+      },
+      "finishThePhrase": {
+        "title": "Finish the phrase",
+        "description": "Coming soon: complete phrases and play with their sounds."
+      },
+      "soundChallenge": {
+        "title": "Sound challenge",
+        "description": "Coming soon: repeat sequences of sounds and words."
+      },
+      "colorMemory": {
+        "title": "Color memory",
+        "description": "Coming soon: find matching color pairs."
+      },
+      "sequenceMemory": {
+        "title": "Memory sequences",
+        "description": "Coming soon: remember and repeat each sequence."
+      },
+      "soundMemory": {
+        "title": "Sound memory",
+        "description": "Coming soon: find sounds that go together."
+      },
+      "vehicleMemory": {
+        "title": "Vehicle memory",
+        "description": "Coming soon: find matching vehicle pairs."
+      },
+      "shapeMatch": {
+        "title": "Shape pairs",
+        "description": "Coming soon: match shapes that look alike."
+      },
+      "colorMix": {
+        "title": "Color mixing",
+        "description": "Coming soon: discover what happens when colors mix."
+      },
+      "patternBuilder": {
+        "title": "Build a pattern",
+        "description": "Coming soon: complete sequences of shapes and colors."
+      },
+      "shapeHunt": {
+        "title": "Shape hunt",
+        "description": "Coming soon: find hidden shapes in each scene."
+      },
+      "letterPuzzle": {
+        "title": "Letter puzzle",
+        "description": "Coming soon: build pictures while practicing letters."
+      },
+      "englishListening": {
+        "title": "English listening",
+        "description": "Coming soon: listen to words and choose their meaning."
+      },
+      "languageMemory": {
+        "title": "Language memory",
+        "description": "Coming soon: match words with their translation."
+      },
+      "everydayPhrases": {
+        "title": "Everyday phrases",
+        "description": "Coming soon: practice useful everyday expressions."
+      },
+      "spaceExplorer": {
+        "title": "Space explorers",
+        "description": "Coming soon: discover planets and the mysteries of space."
+      },
+      "animalScience": {
+        "title": "The world of animals",
+        "description": "Coming soon: learn about animals and their habitats."
+      },
+      "humanBody": {
+        "title": "The human body",
+        "description": "Coming soon: explore the body and its senses."
+      },
+      "simpleExperiments": {
+        "title": "Simple experiments",
+        "description": "Coming soon: observe and discover how things happen."
+      },
+      "ancientCivilizations": {
+        "title": "Ancient civilizations",
+        "description": "Coming soon: learn about people and cultures from the past."
+      },
+      "historyTimeline": {
+        "title": "History timeline",
+        "description": "Coming soon: put important historical events in order."
+      },
+      "worldExplorers": {
+        "title": "World explorers",
+        "description": "Coming soon: follow journeys and discoveries around the world."
+      },
+      "historicInventions": {
+        "title": "World-changing inventions",
+        "description": "Coming soon: discover inventions from different eras."
+      },
+      "clockAndTime": {
+        "title": "Clocks and time",
+        "description": "Coming soon: learn to read the clock and organize your day."
+      },
+      "wordSearch": {
+        "title": "Word search",
+        "description": "Coming soon: find hidden words among the letters."
+      },
+      "soundOrchestra": {
+        "title": "Sound orchestra",
+        "description": "Coming soon: combine sounds to create a little orchestra."
+      },
+      "storybookCreator": {
+        "title": "Create your storybook",
+        "description": "Coming soon: invent and organize the pages of a story."
+      },
+      "riddleAdventure": {
+        "title": "Riddle adventure",
+        "description": "Coming soon: solve clues to move through an adventure."
+      },
+      "pronunciationRace": {
+        "title": "Pronunciation race",
+        "description": "Coming soon: practice words and phrases in a race."
+      },
+      "pictureMemory": {
+        "title": "Picture memory",
+        "description": "Coming soon: remember pictures and find their pairs."
+      },
+      "colorByNumber": {
+        "title": "Color by number",
+        "description": "Coming soon: complete pictures using numbers and colors."
+      },
+      "puzzleAdventure": {
+        "title": "Puzzle adventure",
+        "description": "Coming soon: solve puzzles to uncover an adventure."
+      },
+      "englishWordBuilder": {
+        "title": "Build English words",
+        "description": "Coming soon: combine letters to make English words."
+      },
+      "weatherLab": {
+        "title": "Weather lab",
+        "description": "Coming soon: discover how weather and seasons change."
+      },
+      "dinosaurEra": {
+        "title": "The age of dinosaurs",
+        "description": "Coming soon: explore the prehistoric world."
+      },
+      "mathPuzzle": {
+        "title": "Math puzzle",
+        "description": "Coming soon: solve sums to complete each challenge."
+      },
+      "syllableGame": {
+        "title": "Syllable game",
+        "description": "Coming soon: combine syllables to make words."
       }
     },
     "categoryTitle": "Let's play!",
     "categoryComingSoon": "We are preparing super fun activities for this category."
+  },
+  "tracingGame": {
+    "numbers": {
+      "title": "Number trail",
+      "description": "Connect each number in order to complete the path.",
+      "instruction": "Start at the first number and drag without lifting:"
+    },
+    "letters": {
+      "title": "Letter trail",
+      "description": "Follow the path to discover the letters in order.",
+      "instruction": "Start at the first letter and drag without lifting:"
+    },
+    "shared": {
+      "level": "Level",
+      "points": "Levels",
+      "exit": "Exit game",
+      "connected": "Connected",
+      "of": "of",
+      "progress": "Path progress",
+      "contentLoading": "Getting the path ready...",
+      "contentLoadError": "The levels could not be loaded. Check your connection and make sure they are published.",
+      "progressLoadError": "Your saved progress could not be loaded. Check your connection and try again.",
+      "progressSaveError": "Your progress could not be saved. Check your connection and try again.",
+      "localContentNotice": "You are playing the demo content included in the app; the cloud content bank is not configured.",
+      "retry": "Try again",
+      "undo": "Undo",
+      "hint": "Hint",
+      "resetBoard": "Reset board",
+      "levelComplete": "Level complete! Now try",
+      "levelFinished": "Great job! You completed the path.",
+      "collisionTitle": "Oops! There was a collision",
+      "collisionMessage": "The line touched another letter or number or repeated a cell. Try again.",
+      "nextLevel": "Save and continue",
+      "finishGame": "Save and finish",
+      "savingProgress": "Saving progress...",
+      "allLevelsComplete": "You completed all fifteen levels!",
+      "finalScore": "Levels completed",
+      "playAgain": "Replay the last level"
+    }
   },
   "firstWordsGame": {
     "title": "First Words Mission",

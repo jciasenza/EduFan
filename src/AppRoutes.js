@@ -37,6 +37,12 @@ const MathGame = lazy(
 const NumberSeriesGame = lazy(
   () => import("./games/math/number-series/NumberSeriesGame"),
 );
+const NumberTracingGame = lazy(
+  () => import("./games/tracing/NumberTracingGame"),
+);
+const LetterTracingGame = lazy(
+  () => import("./games/tracing/LetterTracingGame"),
+);
 const MultiplicationDivisionGame = lazy(
   () => import("./games/math/multiplication-division/MultiplicationDivisionGame"),
 );
@@ -127,6 +133,10 @@ export default function AppRoutes() {
             element={<GameAccessRoute gameId="first-words" Component={FirstWordsGame} />}
           />
           <Route
+            path="/juegos/recorrido-letras"
+            element={<GameAccessRoute gameId="letter-tracing" Component={LetterTracingGame} />}
+          />
+          <Route
             path="/juegos/cuentos"
             element={<GameAccessRoute gameId="stories" Component={StoriesGame} />}
           />
@@ -149,6 +159,10 @@ export default function AppRoutes() {
           <Route
             path="/juegos/series-numericas"
             element={<GameAccessRoute gameId="number-series" Component={NumberSeriesGame} />}
+          />
+          <Route
+            path="/juegos/recorrido-numeros"
+            element={<GameAccessRoute gameId="number-tracing" Component={NumberTracingGame} />}
           />
           <Route
             path="/juegos/multiplicacion-division"

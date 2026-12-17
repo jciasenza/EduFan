@@ -90,7 +90,7 @@ begin
     'shapes-colors', 'math-addition', 'number-series',
     'scrambled-words', 'science', 'world-history', 'english', 'spanish', 'puzzles',
     'art-music-quiz', 'interactive-stories', 'math-multiplication-division',
-    'first-words'
+    'first-words', 'number-tracing', 'letter-tracing'
   ) then
     raise exception 'Unknown game';
   end if;

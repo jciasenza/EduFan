@@ -237,6 +237,12 @@
   transform: none;
 }
 
+.math-operation-part:not(.math-operation-symbol),
+.math-series-number,
+.math-game-option {
+  font-family: var(--font-numbers);
+}
+
 .math-game-feedback.MuiAlert-root {
   width: min(520px, 100%);
   margin: 18px auto 0;

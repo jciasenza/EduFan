@@ -100,7 +100,10 @@ export default function MathQuiz({
             {!finished ? (
               <>
                 <div className="math-game-status">
-                  <Typography>{text.round} {round + 1} {text.of} {totalRounds}</Typography>
+                  <Typography>
+                    {text.round} <span className="game-number">{round + 1}</span>
+                    {" "}{text.of} <span className="game-number">{totalRounds}</span>
+                  </Typography>
                 </div>
                 <LinearProgress
                   className="math-game-progress"
@@ -141,7 +144,8 @@ export default function MathQuiz({
                 <span aria-hidden="true">🎉</span>
                 <Typography component="h2">{text.finished}</Typography>
                 <Typography className="math-game-final-score">
-                  {text.finalScore}: {score} / {totalRounds}
+                  {text.finalScore}: <span className="game-number">{score}</span>
+                  {" / "}<span className="game-number">{totalRounds}</span>
                 </Typography>
                 <AppButton onClick={onRestart} endIcon={<AutoAwesome />}>
                   {text.playAgain}

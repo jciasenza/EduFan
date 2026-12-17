@@ -603,6 +603,15 @@
   box-shadow: 0 12px 22px rgba(49, 74, 113, 0.22);
 }
 
+.available-game-card.is-coming-soon:not(.is-locked) {
+  filter: saturate(0.7) opacity(0.9);
+}
+
+.available-game-card.is-coming-soon:not(.is-locked):hover {
+  transform: none;
+  box-shadow: 0 7px 16px rgba(49, 74, 113, 0.16);
+}
+
 .available-game-card .game-card-art {
   min-height: 160px;
 }

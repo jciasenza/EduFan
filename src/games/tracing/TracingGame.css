@@ -1,0 +1,268 @@
+.tracing-game {
+  width: min(820px, calc(100% - 32px));
+  flex: 1;
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.tracing-game-card.MuiCard-root {
+  padding: clamp(18px, 4vw, 36px);
+  border: 3px solid #d6eefc;
+  border-radius: 30px;
+  color: #26316b;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 213, 92, 0.19) 0 8px, transparent 9px),
+    radial-gradient(circle at 93% 20%, rgba(91, 201, 197, 0.2) 0 14px, transparent 15px),
+    var(--surface);
+  box-shadow: 0 16px 35px rgba(73, 95, 160, 0.14);
+  text-align: center;
+}
+
+.tracing-game-badge {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #45b783;
+  box-shadow: 0 5px 0 #319365;
+}
+
+.tracing-game-badge svg {
+  font-size: 34px;
+}
+
+.tracing-game-title.MuiTypography-root {
+  margin: 0;
+  color: #318b68;
+  font-family: var(--font-heading);
+  font-size: clamp(27px, 5vw, 40px);
+}
+
+.tracing-game-description.MuiTypography-root {
+  margin: 8px auto 22px;
+  color: var(--muted);
+}
+
+.tracing-game-notice.MuiAlert-root {
+  width: min(640px, 100%);
+  margin: 14px auto;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.tracing-game-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.tracing-game-progress.MuiLinearProgress-root {
+  height: 10px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #e5f4fa;
+}
+
+.tracing-game-progress .MuiLinearProgress-bar {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #35a9cd, #83d848);
+}
+
+.tracing-game-instruction.MuiTypography-root {
+  margin: 0 auto 14px;
+  color: #526183;
+  font-size: clamp(15px, 3vw, 19px);
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.tracing-game-instruction strong {
+  display: block;
+  color: #318b68;
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 3.2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.tracing-game-board-wrap {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  border: 2px solid #aeb8c9;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #f7f9fc;
+  box-shadow: 0 6px 0 #dce3ed;
+}
+
+.tracing-game-board {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.tracing-game-board-background {
+  fill: #f7f9fc;
+}
+
+.tracing-game-grid-line {
+  stroke: #a6a8a6;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.tracing-game-trail {
+  fill: none;
+  stroke: #00a04b;
+  stroke-width: 27;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.tracing-game-target {
+  pointer-events: none;
+}
+
+.tracing-game-target-disc {
+  fill: #101114;
+  stroke: #fff;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  transition: fill 150ms ease, transform 150ms ease;
+}
+
+.tracing-game-target-label {
+  fill: #fff;
+  font-family: var(--font-heading);
+  font-size: 39px;
+  font-weight: 100;
+}
+
+.tracing-game--numbers .tracing-game-target-label,
+.tracing-game--numbers .tracing-game-instruction strong {
+  font-family: var(--font-numbers);
+}
+
+.tracing-game-target.is-long .tracing-game-target-label {
+  font-size: 30px;
+}
+
+.tracing-game-target.is-connected .tracing-game-target-disc {
+  fill: #009b4a;
+}
+
+.tracing-game-target.is-next .tracing-game-target-disc {
+  fill: #e7a600;
+}
+
+.tracing-game-target.is-hint .tracing-game-target-disc {
+  fill: #f07838;
+}
+
+.tracing-game-hint-ring {
+  fill: none;
+  stroke: #f07838;
+  stroke-width: 5;
+  stroke-dasharray: 8 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.tracing-game-controls {
+  width: min(100%, 560px);
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tracing-game-controls .MuiButton-root {
+  min-height: 48px;
+  border-radius: 24px;
+  font-weight: 900;
+  text-transform: none;
+}
+
+.tracing-game-controls > :last-child {
+  grid-column: 1 / -1;
+}
+
+.tracing-game-message,
+.tracing-game-finish {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px 0 4px;
+}
+
+.tracing-game-message .MuiAlert-root {
+  width: min(560px, 100%);
+  text-align: left;
+}
+
+.tracing-game-finish > span {
+  font-size: 64px;
+}
+
+.tracing-game-finish h2 {
+  margin: 0;
+  color: #318b68;
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 5vw, 36px);
+}
+
+.tracing-game-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .tracing-game {
+    padding: 24px 0 34px;
+  }
+
+  .tracing-game-card.MuiCard-root {
+    padding: 20px 14px;
+    border-radius: 24px;
+  }
+
+  .tracing-game-board-wrap {
+    border-radius: 24px;
+  }
+
+  .tracing-game-target-label {
+    font-size: 37px;
+  }
+
+  .tracing-game-status {
+    font-size: 13px;
+  }
+
+  .tracing-game-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracing-game-target-disc {
+    transition: none;
+  }
+}
