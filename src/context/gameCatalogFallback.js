@@ -208,7 +208,8 @@ export const fallbackGames = [
   {
     id: "number-tracing",
     category_id: "math",
-    unlock_points: 0,
+    unlock_points: 20,
+    unlock_achievement: "five_games",
     key: "numberTracing",
     icon: "Calculate",
     color: "green",
@@ -236,6 +237,7 @@ export const fallbackGames = [
     id: "scrambled-words",
     category_id: "words",
     unlock_points: 20,
+    unlock_achievement: "five_games",
     key: "scrambledWords",
     icon: "TextFields",
     color: "blue",
@@ -255,7 +257,8 @@ export const fallbackGames = [
   {
     id: "letter-tracing",
     category_id: "words",
-    unlock_points: 0,
+    unlock_points: 30,
+    unlock_achievement: "five_games",
     key: "letterTracing",
     icon: "Abc",
     color: "teal",
@@ -311,6 +314,57 @@ export const fallbackGames = [
   { id: "syllable-game", category_id: "words", key: "syllableGame", icon: "Abc", color: "orange" },
 ];
 
+const upcomingGameUnlocks = {
+  "rhythm-challenge": { points: 120, achievement: "five_games" },
+  "instrument-sounds": { points: 130, achievement: "ten_levels" },
+  "draw-to-music": { points: 140, achievement: "25_points" },
+  "sound-orchestra": { points: 150, achievement: "100_points" },
+  "story-sequence": { points: 20, achievement: "five_games" },
+  "create-a-story": { points: 40, achievement: "ten_levels" },
+  "story-characters": { points: 50, achievement: "25_points" },
+  "storybook-creator": { points: 60, achievement: "100_points" },
+  "sound-riddles": { points: 30, achievement: "five_games" },
+  "picture-riddles": { points: 40, achievement: "ten_levels" },
+  "who-am-i": { points: 50, achievement: "25_points" },
+  "logic-riddles": { points: 60, achievement: "100_points" },
+  "riddle-adventure": { points: 70, achievement: "five_games" },
+  "fast-tongue-twisters": { points: 40, achievement: "five_games" },
+  "rhyming-words": { points: 50, achievement: "ten_levels" },
+  "finish-the-phrase": { points: 60, achievement: "25_points" },
+  "sound-challenge": { points: 70, achievement: "100_points" },
+  "pronunciation-race": { points: 80, achievement: "three_categories" },
+  "color-memory": { points: 50, achievement: "five_games" },
+  "sequence-memory": { points: 60, achievement: "ten_levels" },
+  "sound-memory": { points: 70, achievement: "25_points" },
+  "vehicle-memory": { points: 80, achievement: "100_points" },
+  "picture-memory": { points: 90, achievement: "three_categories" },
+  "shape-match": { points: 60, achievement: "five_games" },
+  "color-mix": { points: 70, achievement: "ten_levels" },
+  "pattern-builder": { points: 80, achievement: "25_points" },
+  "shape-hunt": { points: 90, achievement: "100_points" },
+  "color-by-number": { points: 100, achievement: "three_categories" },
+  "letter-puzzle": { points: 100, achievement: "five_games" },
+  "puzzle-adventure": { points: 110, achievement: "ten_levels" },
+  "english-listening": { points: 90, achievement: "ten_levels" },
+  "language-memory": { points: 100, achievement: "25_points" },
+  "everyday-phrases": { points: 110, achievement: "100_points" },
+  "english-word-builder": { points: 120, achievement: "three_categories" },
+  "space-explorer": { points: 90, achievement: "ten_levels" },
+  "animal-science": { points: 100, achievement: "five_games" },
+  "human-body": { points: 110, achievement: "100_points" },
+  "simple-experiments": { points: 120, achievement: "25_points" },
+  "weather-lab": { points: 130, achievement: "three_categories" },
+  "ancient-civilizations": { points: 100, achievement: "100_points" },
+  "history-timeline": { points: 110, achievement: "five_games" },
+  "world-explorers": { points: 120, achievement: "25_points" },
+  "historic-inventions": { points: 130, achievement: "three_categories" },
+  "dinosaur-era": { points: 140, achievement: "ten_levels" },
+  "clock-and-time": { points: 40, achievement: "first_level" },
+  "math-puzzle": { points: 50, achievement: "25_points" },
+  "word-search": { points: 50, achievement: "five_games" },
+  "syllable-game": { points: 60, achievement: "ten_levels" },
+};
+
 export function getFallbackCategories(translations) {
   const categoryLabels = translations.header?.categories || {};
   const descriptions = translations.home?.categoryDescriptions || {};
@@ -326,12 +380,15 @@ export function getFallbackCategories(translations) {
 
 export function getFallbackGames(translations) {
   const gameLabels = translations.home?.games || {};
-  return fallbackGames.map((game, sort_order) => ({
-    ...game,
-    unlockPoints: Number(game.unlock_points) || 0,
-    unlockAchievement: game.unlock_achievement || null,
-    title: gameLabels[game.key]?.title || game.id,
-    description: gameLabels[game.key]?.description || "",
-    sort_order,
-  }));
+  return fallbackGames.map((game, sort_order) => {
+    const upcomingUnlock = upcomingGameUnlocks[game.id];
+    return {
+      ...game,
+      unlockPoints: Number(upcomingUnlock?.points ?? game.unlock_points) || 0,
+      unlockAchievement: upcomingUnlock?.achievement || game.unlock_achievement || null,
+      title: gameLabels[game.key]?.title || game.id,
+      description: gameLabels[game.key]?.description || "",
+      sort_order,
+    };
+  });
 }

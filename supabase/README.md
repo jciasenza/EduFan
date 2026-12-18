@@ -37,7 +37,7 @@ where id = (
 );
 ```
 
-El panel permite revisar cuentas, puntos, suscripciones y progreso por juego, y editar el nombre visible o el plan de prueba. Las funciones de Supabase vuelven a verificar el rol antes de exponer datos o aplicar cambios; el frontend no puede asignar roles ni consultar otras cuentas directamente. Si se asigna el rol mientras la cuenta ya tiene una sesión abierta, vuelve a iniciar sesión para que aparezca el botón administrativo.
+El panel permite revisar cuentas, puntos, suscripciones y progreso por juego, editar el nombre visible o el plan de prueba y reiniciar los puntos/progresos de una cuenta. El reinicio también elimina los eventos de puntos, por lo que los logros calculados a partir de puntos o niveles se reinician. Las funciones de Supabase vuelven a verificar el rol antes de exponer datos o aplicar cambios; el frontend no puede asignar roles ni consultar otras cuentas directamente. Si se asigna el rol mientras la cuenta ya tiene una sesión abierta, vuelve a iniciar sesión para que aparezca el botón administrativo. Vuelve a ejecutar el `subscription-access.sql` actualizado para instalar el RPC de reinicio.
 
 La demo se limita a dos juegos (`math-addition` y `first-words`) con un nivel inicial cada uno. Para cambiar qué juegos son demo, actualiza `free_demo_max_level` en `public.games`: `0` bloquea el juego para cuentas gratuitas y un número positivo permite esa cantidad de niveles iniciales. La política de `game_content` aplica el límite también a las consultas directas; las rutas de juegos y las funciones de puntos/progreso lo verifican por separado.
 

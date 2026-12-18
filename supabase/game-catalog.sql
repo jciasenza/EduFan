@@ -233,11 +233,11 @@ set category_id = excluded.category_id,
 update public.games
   set unlock_points = case id
     when 'math-addition' then 0
-    when 'number-tracing' then 0
+    when 'number-tracing' then 20
     when 'number-series' then 10
     when 'math-multiplication-division' then 30
     when 'first-words' then 0
-    when 'letter-tracing' then 0
+    when 'letter-tracing' then 30
     when 'scrambled-words' then 20
     when 'word-counter' then 40
     when 'stories' then 10
@@ -256,6 +256,54 @@ update public.games
     when 'world-history' then 90
     when 'songs' then 100
     when 'art-music-quiz' then 110
+    when 'rhythm-challenge' then 120
+    when 'instrument-sounds' then 130
+    when 'draw-to-music' then 140
+    when 'sound-orchestra' then 150
+    when 'story-sequence' then 20
+    when 'create-a-story' then 40
+    when 'story-characters' then 50
+    when 'storybook-creator' then 60
+    when 'sound-riddles' then 30
+    when 'picture-riddles' then 40
+    when 'who-am-i' then 50
+    when 'logic-riddles' then 60
+    when 'riddle-adventure' then 70
+    when 'fast-tongue-twisters' then 40
+    when 'rhyming-words' then 50
+    when 'finish-the-phrase' then 60
+    when 'sound-challenge' then 70
+    when 'pronunciation-race' then 80
+    when 'color-memory' then 50
+    when 'sequence-memory' then 60
+    when 'sound-memory' then 70
+    when 'vehicle-memory' then 80
+    when 'picture-memory' then 90
+    when 'shape-match' then 60
+    when 'color-mix' then 70
+    when 'pattern-builder' then 80
+    when 'shape-hunt' then 90
+    when 'color-by-number' then 100
+    when 'letter-puzzle' then 100
+    when 'puzzle-adventure' then 110
+    when 'english-listening' then 90
+    when 'language-memory' then 100
+    when 'everyday-phrases' then 110
+    when 'english-word-builder' then 120
+    when 'space-explorer' then 90
+    when 'animal-science' then 100
+    when 'human-body' then 110
+    when 'simple-experiments' then 120
+    when 'weather-lab' then 130
+    when 'ancient-civilizations' then 100
+    when 'history-timeline' then 110
+    when 'world-explorers' then 120
+    when 'historic-inventions' then 130
+    when 'dinosaur-era' then 140
+    when 'clock-and-time' then 40
+    when 'math-puzzle' then 50
+    when 'word-search' then 50
+    when 'syllable-game' then 60
     else unlock_points
   end,
   updated_at = now();
@@ -268,6 +316,57 @@ update public.games
     when 'science' then '25_points'
     when 'world-history' then 'ten_levels'
     when 'songs' then '100_points'
+    when 'number-tracing' then 'five_games'
+    when 'scrambled-words' then 'five_games'
+    when 'letter-tracing' then 'five_games'
+    when 'rhythm-challenge' then 'five_games'
+    when 'instrument-sounds' then 'ten_levels'
+    when 'draw-to-music' then '25_points'
+    when 'sound-orchestra' then '100_points'
+    when 'story-sequence' then 'five_games'
+    when 'create-a-story' then 'ten_levels'
+    when 'story-characters' then '25_points'
+    when 'storybook-creator' then '100_points'
+    when 'sound-riddles' then 'five_games'
+    when 'picture-riddles' then 'ten_levels'
+    when 'who-am-i' then '25_points'
+    when 'logic-riddles' then '100_points'
+    when 'riddle-adventure' then 'five_games'
+    when 'fast-tongue-twisters' then 'five_games'
+    when 'rhyming-words' then 'ten_levels'
+    when 'finish-the-phrase' then '25_points'
+    when 'sound-challenge' then '100_points'
+    when 'pronunciation-race' then 'three_categories'
+    when 'color-memory' then 'five_games'
+    when 'sequence-memory' then 'ten_levels'
+    when 'sound-memory' then '25_points'
+    when 'vehicle-memory' then '100_points'
+    when 'picture-memory' then 'three_categories'
+    when 'shape-match' then 'five_games'
+    when 'color-mix' then 'ten_levels'
+    when 'pattern-builder' then '25_points'
+    when 'shape-hunt' then '100_points'
+    when 'color-by-number' then 'three_categories'
+    when 'letter-puzzle' then 'five_games'
+    when 'puzzle-adventure' then 'ten_levels'
+    when 'english-listening' then 'ten_levels'
+    when 'language-memory' then '25_points'
+    when 'everyday-phrases' then '100_points'
+    when 'english-word-builder' then 'three_categories'
+    when 'space-explorer' then 'ten_levels'
+    when 'animal-science' then 'five_games'
+    when 'human-body' then '100_points'
+    when 'simple-experiments' then '25_points'
+    when 'weather-lab' then 'three_categories'
+    when 'ancient-civilizations' then '100_points'
+    when 'history-timeline' then 'five_games'
+    when 'world-explorers' then '25_points'
+    when 'historic-inventions' then 'three_categories'
+    when 'dinosaur-era' then 'ten_levels'
+    when 'clock-and-time' then 'first_level'
+    when 'math-puzzle' then '25_points'
+    when 'word-search' then 'five_games'
+    when 'syllable-game' then 'ten_levels'
     else null
   end,
   updated_at = now();

@@ -590,6 +590,44 @@ begin
 end;
 $$;
 
+create or replace function public.admin_reset_user_progress(p_user_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not exists (
+    select 1
+      from public.profiles as profile
+      where profile.id = auth.uid()
+        and profile.role = 'admin'
+  ) then
+    raise exception 'Administrator access required';
+  end if;
+
+  if p_user_id is null
+      or not exists (select 1 from auth.users where id = p_user_id) then
+    raise exception 'User not found';
+  end if;
+
+  delete from public.user_game_progress
+   where user_id = p_user_id;
+
+  delete from public.point_events
+   where user_id = p_user_id;
+
+  update public.profiles
+     set total_points = 0,
+         updated_at = now()
+   where id = p_user_id;
+
+  if not found then
+    raise exception 'User profile not found';
+  end if;
+end;
+$$;
+
 revoke all on function public.get_current_user_role() from public, anon;
 revoke all on function public.user_has_achievement(text) from public, anon;
 revoke all on function public.get_current_user_achievements() from public, anon;
@@ -597,10 +635,14 @@ revoke all on function public.activate_test_subscription(text) from public, anon
 revoke all on function public.admin_list_users() from public, anon;
 revoke all on function public.admin_update_user(uuid, text, text, boolean)
   from public, anon;
+revoke all on function public.admin_reset_user_progress(uuid)
+  from public, anon;
 grant execute on function public.get_current_user_role() to authenticated;
 grant execute on function public.user_has_achievement(text) to authenticated;
 grant execute on function public.get_current_user_achievements() to authenticated;
 grant execute on function public.activate_test_subscription(text) to authenticated;
 grant execute on function public.admin_list_users() to authenticated;
 grant execute on function public.admin_update_user(uuid, text, text, boolean)
+  to authenticated;
+grant execute on function public.admin_reset_user_progress(uuid)
   to authenticated;

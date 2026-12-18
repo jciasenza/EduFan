@@ -4,6 +4,11 @@ import {
   Button,
   Card,
   Checkbox,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   FormControlLabel,
   InputLabel,
@@ -13,7 +18,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { People, Refresh, Save } from "@mui/icons-material";
+import { DeleteForever, People, Refresh, Save } from "@mui/icons-material";
 import supabase from "../../lib/supabaseClient";
 import { useLanguage } from "../../context/LanguageContext";
 import { useGameCatalog } from "../../context/GameCatalogContext";
@@ -34,6 +39,10 @@ export default function AdminPage() {
   const [error, setError] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [userToReset, setUserToReset] = useState(null);
+  const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState(false);
+  const [resetDone, setResetDone] = useState(false);
   const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
@@ -103,6 +112,33 @@ export default function AdminPage() {
     }
   };
 
+  const resetUserProgress = async () => {
+    if (!userToReset || resetting) return;
+
+    setResetting(true);
+    setResetError(false);
+    try {
+      const { error: resetRequestError } = await supabase.rpc(
+        "admin_reset_user_progress",
+        { p_user_id: userToReset.user_id },
+      );
+      if (resetRequestError) throw resetRequestError;
+
+      setAccounts((currentAccounts) => currentAccounts.map((account) => (
+        account.user_id === userToReset.user_id
+          ? { ...account, total_points: 0, progress: [] }
+          : account
+      )));
+      setResetDone(true);
+      setUserToReset(null);
+    } catch (requestError) {
+      console.error("Could not reset user progress:", requestError);
+      setResetError(true);
+    } finally {
+      setResetting(false);
+    }
+  };
+
   if (loading && !accounts.length) return <Loading message={t.loading} />;
 
   const gameTitleById = new Map(games.map((game) => [game.id, game.title]));
@@ -143,7 +179,11 @@ export default function AdminPage() {
                 type="button"
                 key={account.user_id}
                 className={`admin-account-option${account.user_id === selectedId ? " is-selected" : ""}`}
-                onClick={() => setSelectedId(account.user_id)}
+                onClick={() => {
+                  setSelectedId(account.user_id);
+                  setResetDone(false);
+                  setResetError(false);
+                }}
               >
                 <strong>{account.display_name || account.email || t.unnamed}</strong>
                 <span>{account.email}</span>
@@ -208,7 +248,21 @@ export default function AdminPage() {
               </Card>
 
               <Card className="admin-progress-card" component="section">
-                <Typography component="h2">{t.progressTitle}</Typography>
+                <div className="admin-progress-heading">
+                  <Typography component="h2">{t.progressTitle}</Typography>
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    startIcon={<DeleteForever />}
+                    onClick={() => {
+                      setResetError(false);
+                      setResetDone(false);
+                      setUserToReset(selectedAccount);
+                    }}
+                  >
+                    {t.resetProgress}
+                  </Button>
+                </div>
                 <div className="admin-progress-summary">
                   <span>{t.points}: <strong>{selectedAccount.total_points || 0}</strong></span>
                   <span>{t.role}: <strong>{selectedAccount.role}</strong></span>
@@ -218,6 +272,11 @@ export default function AdminPage() {
                     </span>
                   )}
                 </div>
+                {resetDone && (
+                  <Alert severity="success" role="status">
+                    {t.resetSuccess}
+                  </Alert>
+                )}
                 {selectedAccount.progress?.length ? (
                   <ul className="admin-progress-list">
                     {selectedAccount.progress.map((progress) => (
@@ -237,6 +296,48 @@ export default function AdminPage() {
           )}
         </div>
       )}
+
+      <Dialog
+        open={Boolean(userToReset)}
+        onClose={() => {
+          if (!resetting) {
+            setUserToReset(null);
+            setResetError(false);
+          }
+        }}
+        aria-labelledby="admin-reset-title"
+        aria-describedby="admin-reset-description"
+      >
+        <DialogTitle id="admin-reset-title">{t.resetConfirmTitle}</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="admin-reset-description">
+            {t.resetConfirmMessage?.replace(
+              "{user}",
+              userToReset?.display_name || userToReset?.email || t.unnamed,
+            )}
+          </DialogContentText>
+          {resetError && (
+            <Alert severity="error" role="alert">{t.resetError}</Alert>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => setUserToReset(null)}
+            disabled={resetting}
+          >
+            {t.resetCancel}
+          </Button>
+          <Button
+            color="error"
+            variant="contained"
+            startIcon={<DeleteForever />}
+            onClick={resetUserProgress}
+            disabled={resetting}
+          >
+            {resetting ? t.resetting : t.resetConfirm}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </main>
   );
 }
